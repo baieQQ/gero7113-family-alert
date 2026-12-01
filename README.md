@@ -1,71 +1,71 @@
-# 家人端通知原型
+# Family alert prototype
 
-中文 | [English](README.en.md)
+English | [中文](README.zh.md)
 
-成大老年學研究所 GERO7113「智慧科技於高齡照護的應用」期末專題。
+Final project for GERO7113, Applications of Intelligent Technologies in Elderly Care, Institute of Gerontology, National Cheng Kung University.
 
-長輩在家量血壓、血氧，數字常常只有他自己看到。這個原型要驗證的是：數字傳給不在身邊的家人時，通知只寫數字，和通知寫出下一步該做什麼，家人的反應會不會不一樣。
+Older adults measure their blood pressure and blood oxygen at home, and often they are the only ones who ever see the numbers. This prototype tests one question: when a reading is sent to a family member who lives apart, does a notification that states the next step lead to a different response than a notification that shows only the number?
 
-線上版：https://gero7113-family-alert.vercel.app
+Live site: https://gero7113-family-alert.vercel.app/?lang=en
 
-## 頁面
+## Pages
 
-| 頁面 | 內容 |
+| Page | What it shows |
 |---|---|
-| `/` | 家人手機收到的通知。甲版只給數字，乙版給數字加下一步，四個情境 |
-| `/#a`、`/#b` | 施測用。只留手機畫面和一題「你接下來會做什麼」，可接情境，例如 `/#b-spo2` |
-| `/results.html` | 從資料庫讀出來的測試統計、最近的量測、家人的回報 |
-| `/flow.html`、`/flow-en.html` | 家人端畫面流程（中文、英文） |
-| `/box.html` | 長輩那一端的盒子外型示意（3D） |
+| `/` | The notification on the family member's phone. Version A shows the number only. Version B shows the number plus the next step. Four scenarios |
+| `/#a`, `/#b` | Test mode. One phone and one question: "What would you do next?" A scenario can follow, for example `/#b-spo2` |
+| `/results.html` | Test statistics, recent readings and family reports, all read from the database |
+| `/flow.html`, `/flow-en.html` | UI flow for the family app (Chinese, English) |
+| `/box.html` | A 3D concept of the device on the older adult's side |
 
-每一頁右上角有中英切換。網址加 `?lang=en` 可以直接開英文版。
+Every page has a Chinese/English switch in the top right corner. Adding `?lang=en` to the address opens the English version directly.
 
-## 架構
+## Architecture
 
 ```
-瀏覽器（靜態網頁）
+Browser (static pages)
    │  fetch
    ▼
-後端：Vercel Serverless Functions（api/）
-   │  REST，金鑰放在環境變數
+Backend: Vercel Serverless Functions (api/)
+   │  REST, key kept in environment variables
    ▼
-資料庫：Supabase（Postgres）
+Database: Supabase (Postgres)
 ```
 
-瀏覽器不直接連資料庫。門檻卡的判斷在後端做，規則寫在 `rules.js`，後端和瀏覽器共用同一份；連不到後端時瀏覽器才自己算，並且會顯示沒有存到。
+The browser never talks to the database directly. The threshold card is applied on the backend. The rules live in `rules.js`, shared by the backend and the browser. The browser computes the advice itself only when the backend cannot be reached, and it says so on screen.
 
-### 後端 API
+### Backend API
 
-| 方法 | 路徑 | 做什麼 |
+| Method | Path | What it does |
 |---|---|---|
-| POST | `/api/reports` | 收家人的回報，照門檻卡算出建議，把量測和回報存進資料庫 |
-| GET | `/api/reports` | 最近 20 筆回報 |
-| GET | `/api/readings` | 最近 14 筆量測 |
-| POST | `/api/responses` | 存一筆施測作答（版本、情境、選項、秒數） |
-| GET | `/api/responses` | 甲版和乙版的作答統計 |
+| POST | `/api/reports` | Takes the family member's report, works out the advice from the threshold card, and saves the reading and the report |
+| GET | `/api/reports` | The latest 20 reports |
+| GET | `/api/readings` | The latest 14 readings |
+| POST | `/api/responses` | Saves one test answer (version, scenario, choice, seconds) |
+| GET | `/api/responses` | Answer counts for version A and version B |
 
-### 資料表
+### Tables
 
-結構在 `supabase/schema.sql`。
+The schema is in `supabase/schema.sql`.
 
-- `readings`：量測（血壓、血氧或沒量）和它落在門檻卡的哪一區
-- `family_reports`：家人的回報和系統給的建議，連到一筆量測
-- `test_responses`：施測作答
+- `readings`: a measurement (blood pressure, blood oxygen, or no reading) and which zone of the threshold card it falls in
+- `family_reports`: what the family member reported and the advice given, linked to one reading
+- `test_responses`: answers from the test
 
-三張表都開了列級安全，只允許讀取和新增。
+Row level security is enabled on all three tables. Only reading and inserting are allowed.
 
-## 在自己電腦上跑
+## Running it locally
 
-需要 Node 18 以上和 Vercel CLI。
+Requires Node 18 or later and the Vercel CLI.
 
 ```bash
-cp .env.example .env.local   # 填入 Supabase 的網址和 publishable key
-npm test                     # 檢查門檻卡規則
+cp .env.example .env.local   # fill in the Supabase URL and publishable key
+npm test                     # checks the threshold card rules
 npx vercel dev               # http://localhost:3000
 ```
 
-## 注意
+## Notes
 
-- 所有數字都是假資料，沒有任何真人的資料。
-- 門檻和建議是示意內容，不是醫療建議。
-- 程式由組員與 Claude（Anthropic）協作完成。
+- All numbers are sample data. There is no data from any real person.
+- The thresholds and advice are examples, not medical advice.
+- The code was written by the team together with Claude (Anthropic).
