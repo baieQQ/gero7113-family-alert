@@ -19,7 +19,7 @@ module.exports = handler({
     });
     const [report] = await db('family_reports', {
       method: 'POST',
-      body: { reading_id: reading.id, scenario, answers: clean, advice_zone: advice.z, advice: advice.t },
+      body: { reading_id: reading.id, scenario, answers: clean, advice_zone: advice.z, advice: advice.t.zh },
     });
     reply(201, { advice, reading_id: reading.id, report_id: report.id });
   },

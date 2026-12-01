@@ -57,9 +57,14 @@ a { color: var(--accent); }
     <h1>家人端畫面流程</h1>
     <p class="sub">不在身邊的家人，從第一次設定到回診前會看到的畫面。編號用來討論時指畫面。可以點的版本在 <a href="./">家人端通知原型</a>，那裡做了 C 和 D 兩條。</p>
   </div>
+  <nav style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;align-items:center">
+    <a href="./">家人端通知</a><a href="results.html">測試結果與紀錄</a><a href="box.html">盒子外型</a>
+    <button type="button" id="to-en" style="font:inherit;font-weight:700;background:none;border:1.5px solid var(--accent);color:var(--accent);padding:2px 12px;cursor:pointer">English</button>
+  </nav>
   <div id="lanes" style="display:grid;gap:28px"></div>
 </div>
 
+<script>document.getElementById('to-en').addEventListener('click', function () { try { localStorage.setItem('lang', 'en'); } catch (e) {} location.href = 'flow-en.html'; });</script>
 <script>
 (function () {
   var L = [

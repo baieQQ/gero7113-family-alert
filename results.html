@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-title-en="Test results and records">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>測試結果與紀錄</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Iansui&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Iansui&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap">
 <link rel="stylesheet" href="style.css">
 <style>
 .block { display: grid; gap: 10px; min-width: 0; }
@@ -18,33 +18,34 @@
 <div class="page">
   <header class="masthead">
     <div>
-      <h1>測試結果與紀錄</h1>
-      <p>這一頁的每個數字都是從資料庫讀出來的。</p>
+      <h1 data-en="Test results and records">測試結果與紀錄</h1>
+      <p data-en="Every number on this page is read from the database.">這一頁的每個數字都是從資料庫讀出來的。</p>
     </div>
-    <nav class="links" aria-label="其他頁面"><a href="./">家人端通知</a><a href="flow.html">畫面流程</a><a href="flow-en.html">UI flow</a><a href="box.html">盒子外型</a></nav>
+    <nav class="links" aria-label="其他頁面" data-en-label="Other pages"><a href="./" data-en="Family alert">家人端通知</a><a href="flow.html" data-flow-link data-en="UI flow">畫面流程</a><a href="box.html" data-en="Device concept">盒子外型</a><button type="button" class="lang" data-lang-toggle>English</button></nav>
   </header>
 
   <div class="two">
     <section class="block">
-      <h2>同學扮家人的作答</h2>
+      <h2 data-en="Answers from classmates playing the family">同學扮家人的作答</h2>
       <p class="aside" id="s-total">讀取中…</p>
       <div class="scroll"><table class="ledger" id="t-stats"></table></div>
     </section>
 
     <section class="block">
-      <h2>阿嬤的血壓紀錄</h2>
-      <p class="aside">最近 14 筆。前 13 筆是建資料庫時放的假資料，之後每送出一次回報多一筆。</p>
+      <h2 data-en="Grandma’s reading log">阿嬤的血壓紀錄</h2>
+      <p class="aside" data-en="Latest 14 readings. The first 13 are sample data added when the database was created. Each report adds one more.">最近 14 筆。前 13 筆是建資料庫時放的假資料，之後每送出一次回報多一筆。</p>
       <div class="scroll"><table class="ledger" id="t-log"></table></div>
     </section>
   </div>
 
   <section class="block">
-    <h2>家人的回報</h2>
+    <h2 data-en="Family reports">家人的回報</h2>
     <p class="aside" id="r-note">讀取中…</p>
     <div class="scroll"><table class="ledger" id="t-reports"></table></div>
   </section>
 </div>
 
+<script src="i18n.js"></script>
 <script src="rules.js"></script>
 <script>
 (function () {
@@ -54,36 +55,50 @@
   // cells：[文字, class]；th 是表頭
   function row(cells, th) { var tr = el('tr'); cells.forEach(function (c) { tr.appendChild(el(th ? 'th' : 'td', c[1] || null, String(c[0]))); }); return tr; }
   function get(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
-  function value(r) { return !r ? '' : r.kind === 'none' ? '沒量' : r.kind === 'spo2' ? r.spo2 + '%' : r.sys + ' / ' + r.dia; }
   function day(s) { var d = new Date(s); return (d.getMonth() + 1) + '/' + d.getDate(); }
   function clock(s) { var d = new Date(s); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
-  var ZONE = { g: '範圍內', y: '要注意', r: '要處理', n: '沒量' };
+  var T = I18N.t, P = I18N.pick, data = {};
+  function value(r) { return !r ? '' : r.kind === 'none' ? T('沒量', 'none') : r.kind === 'spo2' ? r.spo2 + '%' : r.sys + ' / ' + r.dia; }
+  function ZONE(z) { return { g: T('範圍內', 'In range'), y: T('要注意', 'Watch'), r: T('要處理', 'Act now'), n: T('沒量', 'No reading') }[z]; }
+  function clear(id) { $(id).textContent = ''; return $(id); }
 
-  get('/api/responses').then(function (d) {
-    $('s-total').textContent = '共 ' + d.total + ' 人作答。甲版只給數字，乙版給數字加下一步。';
-    var t = $('t-stats'); t.appendChild(row([['看完通知後會做什麼'], ['甲版', 'c'], ['乙版', 'c']], true));
-    d.options.forEach(function (o, i) { t.appendChild(row([[o], [d.stats.a.choices[i], 'w c'], [d.stats.b.choices[i], 'w c']])); });
-    t.appendChild(row([['作答人數'], [d.stats.a.n, 'w c'], [d.stats.b.n, 'w c']]));
-    t.appendChild(row([['平均花幾秒'], [d.stats.a.avgSeconds == null ? '－' : d.stats.a.avgSeconds, 'w c'], [d.stats.b.avgSeconds == null ? '－' : d.stats.b.avgSeconds, 'w c']]));
-  }).catch(function () { $('s-total').textContent = '讀不到資料。'; });
-
-  get('/api/readings').then(function (d) {
-    var t = $('t-log'); t.appendChild(row([['日期'], ['量到的'], ['門檻卡']], true));
-    d.readings.forEach(function (r) {
-      var tr = row([[day(r.measured_at), 'w'], [value(r), 'w']]), td = el('td'); td.appendChild(el('span', 'dot ' + (r.zone === 'n' ? '' : r.zone))); td.appendChild(document.createTextNode(ZONE[r.zone])); tr.appendChild(td); t.appendChild(tr);
-    });
-  }).catch(function () { $('t-log').appendChild(row([['讀不到資料。']])); });
-
-  get('/api/reports').then(function (d) {
-    var t = $('t-reports');
-    if (!d.reports.length) { $('r-note').textContent = '還沒有回報。到家人端通知把乙版走一次，這裡就會多一列。'; return; }
-    $('r-note').textContent = '最近 ' + d.reports.length + ' 筆。回診時醫師看的就是這一份。';
-    t.appendChild(row([['時間'], ['情境'], ['量到的'], ['電話裡問到的'], ['照門檻卡給的建議']], true));
-    d.reports.forEach(function (r) {
-      var sc = Rules.SCENARIOS[r.scenario], said = sc.qs.map(function (q) { return q.opts[r.answers[q.k]]; }).join('、');
-      t.appendChild(row([[day(r.created_at) + ' ' + clock(r.created_at)], [sc.name], [value(r.readings), 'w'], [said, 'w'], [r.advice]]));
-    });
-  }).catch(function () { $('r-note').textContent = '讀不到資料。'; });
+  function draw() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-flow-link]'), function (a) { a.setAttribute('href', T('flow.html', 'flow-en.html')); });
+    var d = data.responses, t;
+    if (d === false) $('s-total').textContent = T('讀不到資料。', 'Could not load the data.');
+    else if (d) {
+      $('s-total').textContent = T('共 ' + d.total + ' 人作答。甲版只給數字，乙版給數字加下一步。', d.total + ' answers so far. Version A shows the number only. Version B adds the next step.');
+      t = clear('t-stats'); t.appendChild(row([[T('看完通知後會做什麼', 'What they would do next')], [T('甲版', 'A'), 'c'], [T('乙版', 'B'), 'c']], true));
+      Rules.TEST_OPTS.forEach(function (o, i) { t.appendChild(row([[P(o)], [d.stats.a.choices[i], 'w c'], [d.stats.b.choices[i], 'w c']])); });
+      t.appendChild(row([[T('作答人數', 'People who answered')], [d.stats.a.n, 'w c'], [d.stats.b.n, 'w c']]));
+      t.appendChild(row([[T('平均花幾秒', 'Average seconds')], [d.stats.a.avgSeconds == null ? '－' : d.stats.a.avgSeconds, 'w c'], [d.stats.b.avgSeconds == null ? '－' : d.stats.b.avgSeconds, 'w c']]));
+    }
+    d = data.readings; t = clear('t-log');
+    if (d === false) t.appendChild(row([[T('讀不到資料。', 'Could not load the data.')]]));
+    else if (d) {
+      t.appendChild(row([[T('日期', 'Date')], [T('量到的', 'Reading')], [T('門檻卡', 'Threshold card')]], true));
+      d.readings.forEach(function (r) {
+        var tr = row([[day(r.measured_at), 'w'], [value(r), 'w']]), td = el('td'); td.appendChild(el('span', 'dot ' + (r.zone === 'n' ? '' : r.zone))); td.appendChild(document.createTextNode(ZONE(r.zone))); tr.appendChild(td); t.appendChild(tr);
+      });
+    }
+    d = data.reports; t = clear('t-reports');
+    if (d === false) $('r-note').textContent = T('讀不到資料。', 'Could not load the data.');
+    else if (d && !d.reports.length) $('r-note').textContent = T('還沒有回報。到家人端通知把乙版走一次，這裡就會多一列。', 'No reports yet. Go through version B on the family alert page once and a row will appear here.');
+    else if (d) {
+      $('r-note').textContent = T('最近 ' + d.reports.length + ' 筆。回診時醫師看的就是這一份。', 'Latest ' + d.reports.length + '. This is what her doctor sees at the next visit.');
+      t.appendChild(row([[T('時間', 'Time')], [T('情境', 'Scenario')], [T('量到的', 'Reading')], [T('電話裡問到的', 'What she said on the call')], [T('照門檻卡給的建議', 'Advice from the threshold card')]], true));
+      d.reports.forEach(function (r) {
+        var sc = Rules.SCENARIOS[r.scenario], said = sc.qs.map(function (q) { return P(q.opts[r.answers[q.k]]); }).join(T('、', ', '));
+        var adv = Rules.advise(r.scenario, r.answers);
+        t.appendChild(row([[day(r.created_at) + ' ' + clock(r.created_at)], [P(sc.name)], [value(r.readings), 'w'], [said, 'w'], [I18N.lang === 'en' && adv ? adv.t.en : r.advice]]));
+      });
+    }
+  }
+  ['responses', 'readings', 'reports'].forEach(function (k) {
+    get('/api/' + k).then(function (d) { data[k] = d; draw(); }).catch(function () { data[k] = false; draw(); });
+  });
+  I18N.onChange(draw);
+  draw();
 })();
 </script>
 </body>

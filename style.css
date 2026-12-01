@@ -129,3 +129,12 @@ button { font: inherit; cursor: pointer; }
   .options legend { float: none; width: 100%; }
   .seal { width: 62px; height: 62px; font-size: 16px; }
 }
+
+/* 英文：換成拉丁字用的襯線字，字距收回來 */
+html[lang="en"] { --print: "Source Serif 4", Georgia, "Times New Roman", serif; }
+html[lang="en"] .masthead h1 { letter-spacing: 0; }
+html[lang="en"] .rx-head b { letter-spacing: .04em; }
+html[lang="en"] .seal { font-size: 14px; letter-spacing: 0; line-height: 1.1; }
+html[lang="en"] .pick[aria-pressed="true"] .word { font-size: 20px; }
+.lang { background: none; border: 1.5px solid var(--ink); color: var(--ink); padding: 2px 12px; min-height: 36px; font-weight: 700; }
+.lang:hover { background: var(--ink); color: #fff; }

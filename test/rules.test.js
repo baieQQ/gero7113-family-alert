@@ -23,4 +23,6 @@ assert.ok(!R.validAnswers('high', { sym: 0, med: 1 }));
 assert.ok(!R.validAnswers('high', { sym: 9, med: 1, re: 2 }));
 assert.ok(!R.validAnswers('ok', {}));
 assert.ok(!R.validAnswers('nope', { sym: 0 }));
+assert.strictEqual(typeof R.advise('high', { sym: 0, med: 0, re: 0 }).t.en, 'string');
+assert.strictEqual(typeof R.SCENARIOS.high.qs[0].opts[0].zh, 'string');
 console.log('rules ok');

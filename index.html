@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-title-en="Family alert prototype">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="長輩在家量到的數字傳給家人時，只給數字和數字加下一步，兩種通知的對照。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Iansui&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Iansui&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap">
 <link rel="stylesheet" href="style.css">
 <style>
 .compare { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px; align-items: start; }
@@ -40,83 +40,85 @@ body:not(.testing) .quiz { display: none; }
 <div class="page">
   <header class="masthead">
     <div>
-      <h1>家人端通知</h1>
-      <p>阿嬤在家量到的數字傳出來之後，不在身邊的家人會收到什麼。同一筆數字，兩種通知。</p>
+      <h1 data-en="Family alert">家人端通知</h1>
+      <p data-en="What a family member who lives apart receives after Grandma measures at home. The same reading, two kinds of notification.">阿嬤在家量到的數字傳出來之後，不在身邊的家人會收到什麼。同一筆數字，兩種通知。</p>
     </div>
-    <nav class="links" aria-label="其他頁面"><a href="results.html">測試結果與紀錄</a><a href="flow.html">畫面流程</a><a href="flow-en.html">UI flow</a><a href="box.html">盒子外型</a></nav>
+    <nav class="links" aria-label="其他頁面" data-en-label="Other pages"><a href="results.html" data-en="Test results and records">測試結果與紀錄</a><a href="flow.html" data-flow-link data-en="UI flow">畫面流程</a><a href="box.html" data-en="Device concept">盒子外型</a><button type="button" class="lang" data-lang-toggle>English</button></nav>
   </header>
 
   <fieldset class="options" id="pick">
-    <legend>今天的情境</legend>
-    <label class="tick"><input type="radio" name="sc" value="high" id="sc-high" checked><span class="box"></span><span class="word">血壓偏高</span></label>
-    <label class="tick"><input type="radio" name="sc" value="spo2" id="sc-spo2"><span class="box"></span><span class="word">血氧偏低</span></label>
-    <label class="tick"><input type="radio" name="sc" value="none" id="sc-none"><span class="box"></span><span class="word">今天沒量</span></label>
-    <label class="tick"><input type="radio" name="sc" value="ok" id="sc-ok"><span class="box"></span><span class="word">都正常</span></label>
+    <legend data-en="Today’s scenario">今天的情境</legend>
+    <label class="tick"><input type="radio" name="sc" value="high" id="sc-high" checked><span class="box"></span><span class="word" data-en="High blood pressure">血壓偏高</span></label>
+    <label class="tick"><input type="radio" name="sc" value="spo2" id="sc-spo2"><span class="box"></span><span class="word" data-en="Low blood oxygen">血氧偏低</span></label>
+    <label class="tick"><input type="radio" name="sc" value="none" id="sc-none"><span class="box"></span><span class="word" data-en="No reading today">今天沒量</span></label>
+    <label class="tick"><input type="radio" name="sc" value="ok" id="sc-ok"><span class="box"></span><span class="word" data-en="All in range">都正常</span></label>
   </fieldset>
 
   <div class="compare">
     <section class="col" id="col-a">
       <div class="col-head">
-        <h2><span class="letter">甲</span>只給數字</h2>
-        <p class="aside">市面上會傳資料的血壓計，配的手機程式大多這樣。要不要緊，家人自己判斷。</p>
+        <h2><span class="letter" data-en="A">甲</span><span data-en="Number only">只給數字</span></h2>
+        <p class="aside" data-en="Most apps that come with connected blood pressure monitors work like this. The family has to judge whether it is serious.">市面上會傳資料的血壓計，配的手機程式大多這樣。要不要緊，家人自己判斷。</p>
       </div>
       <div class="phone">
-        <div class="phone-bar"><b>阿嬤的健康通知</b><span class="clock"></span></div>
+        <div class="phone-bar"><b data-en="Grandma’s health alerts">阿嬤的健康通知</b><span class="clock"></span></div>
         <div class="chat" id="chat-a" aria-live="polite"></div>
       </div>
     </section>
 
     <section class="col" id="col-b">
       <div class="col-head">
-        <h2><span class="letter">乙</span>數字加下一步</h2>
-        <p class="aside">先對照門檻卡，再告訴家人現在該做什麼。回報之後由後端下判斷，存進資料庫。</p>
+        <h2><span class="letter" data-en="B">乙</span><span data-en="Number plus next step">數字加下一步</span></h2>
+        <p class="aside" data-en="The reading is checked against the threshold card first, then the family is told what to do. After they report back, the backend decides and saves it to the database.">先對照門檻卡，再告訴家人現在該做什麼。回報之後由後端下判斷，存進資料庫。</p>
       </div>
       <div class="phone">
-        <div class="phone-bar"><b>阿嬤的健康通知</b><span class="clock"></span></div>
+        <div class="phone-bar"><b data-en="Grandma’s health alerts">阿嬤的健康通知</b><span class="clock"></span></div>
         <div class="chat" id="chat-b" aria-live="polite"></div>
       </div>
     </section>
 
-    <aside class="rx" aria-label="阿嬤的門檻卡">
-      <div class="rx-head"><b>門檻卡</b><span>回診時由醫師填寫</span></div>
+    <aside class="rx" aria-label="阿嬤的門檻卡" data-en-label="Grandma’s threshold card">
+      <div class="rx-head"><b data-en="Threshold card">門檻卡</b><span data-en="Filled in by her doctor">回診時由醫師填寫</span></div>
       <dl>
-        <div class="rx-row"><dt>姓名</dt><dd class="hand">阿嬤（示意）</dd></div>
-        <div class="rx-row"><dt>填卡日</dt><dd class="hand">11 月 20 日</dd></div>
+        <div class="rx-row"><dt data-en="Name">姓名</dt><dd class="hand" data-en="Grandma (sample)">阿嬤（示意）</dd></div>
+        <div class="rx-row"><dt data-en="Date">填卡日</dt><dd class="hand" data-en="Nov 20">11 月 20 日</dd></div>
       </dl>
       <table>
-        <tr><th></th><th>血壓</th><th>血氧</th></tr>
-        <tr><td><span class="dot g"></span>範圍內</td><td class="hand">135 / 85 以下</td><td class="hand">95% 以上</td></tr>
-        <tr><td><span class="dot y"></span>要注意</td><td class="hand">135 到 159<br>或 85 到 99</td><td class="hand">92% 到 94%</td></tr>
-        <tr><td><span class="dot r"></span>要處理</td><td class="hand">160 以上<br>或 100 以上</td><td class="hand">91% 以下</td></tr>
+        <tr><th></th><th data-en="Pressure">血壓</th><th data-en="Oxygen">血氧</th></tr>
+        <tr><td><span class="dot g"></span><span data-en="In range">範圍內</span></td><td class="hand" data-en="below 135 / 85">135 / 85 以下</td><td class="hand" data-en="95% or above">95% 以上</td></tr>
+        <tr><td><span class="dot y"></span><span data-en="Watch">要注意</span></td><td class="hand" data-en="135 to 159<br>or 85 to 99">135 到 159<br>或 85 到 99</td><td class="hand" data-en="92% to 94%">92% 到 94%</td></tr>
+        <tr><td><span class="dot r"></span><span data-en="Act now">要處理</span></td><td class="hand" data-en="160 or above<br>or 100 or above">160 以上<br>或 100 以上</td><td class="hand" data-en="91% or below">91% 以下</td></tr>
       </table>
       <div class="warn">
-        <h3>有這些狀況，不看數字，馬上就醫</h3>
-        <ul><li>胸悶、喘不過氣</li><li>講話不清楚、手腳突然沒力</li><li>叫她反應變慢</li></ul>
+        <h3 data-en="With any of these, go now, whatever the numbers say">有這些狀況，不看數字，馬上就醫</h3>
+        <ul><li data-en="Chest tightness, cannot catch her breath">胸悶、喘不過氣</li><li data-en="Slurred speech, sudden weakness in arms or legs">講話不清楚、手腳突然沒力</li><li data-en="Slow to respond when called">叫她反應變慢</li></ul>
       </div>
-      <p class="rx-foot">乙版的通知和建議都照這張卡。內容是示意，不是醫療建議。</p>
+      <p class="rx-foot" data-en="Version B’s notifications and advice follow this card. Sample content, not medical advice.">乙版的通知和建議都照這張卡。內容是示意，不是醫療建議。</p>
     </aside>
   </div>
 
   <section class="quiz" aria-labelledby="quiz-h">
-    <h2 id="quiz-h">看完這則通知，你接下來會做什麼？</h2>
+    <h2 id="quiz-h" data-en="After reading this notification, what would you do next?">看完這則通知，你接下來會做什麼？</h2>
     <fieldset id="t-opts" style="display:grid"></fieldset>
     <p class="aside quiz-result" id="t-result" hidden></p>
   </section>
 
   <section class="howto">
-    <h2>拿去給同學測</h2>
-    <p>網址最後加上 <code>#a</code> 或 <code>#b</code>，畫面只剩一支手機和一個問題。可以再接情境，例如 <code>#b-spo2</code>、<code>#a-none</code>。作答會存進資料庫，統計在<a href="results.html">測試結果與紀錄</a>。</p>
+    <h2 data-en="Running the test with classmates">拿去給同學測</h2>
+    <p data-en="Add <code>#a</code> or <code>#b</code> to the end of the address and the page shows one phone and one question. A scenario can follow, such as <code>#b-spo2</code> or <code>#a-none</code>. Answers are saved to the database and counted on <a href=&quot;results.html&quot;>Test results and records</a>.">網址最後加上 <code>#a</code> 或 <code>#b</code>，畫面只剩一支手機和一個問題。可以再接情境，例如 <code>#b-spo2</code>、<code>#a-none</code>。作答會存進資料庫，統計在<a href="results.html">測試結果與紀錄</a>。</p>
   </section>
 </div>
 
+<script src="i18n.js"></script>
 <script src="rules.js"></script>
 <script>
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var SC = Rules.SCENARIOS, TEST_OPTS = Rules.TEST_OPTS;
-  var SEAL = { r: ['要', '處理'], y: ['要', '注意'], g: ['範圍', '內'] };
-  var TAG = { r: '超過範圍', y: '要注意', g: '範圍內' };
+  var T = I18N.t, P = I18N.pick;
+  function SEAL(z) { return { r: T(['要', '處理'], ['Act', 'now']), y: T(['要', '注意'], ['Watch', '']), g: T(['範圍', '內'], ['In', 'range']) }[z]; }
+  function TAG(z) { return { r: T('超過範圍', 'Above range'), y: T('要注意', 'Watch'), g: T('範圍內', 'In range') }[z]; }
 
   // state.advice：null 還沒送、'loading' 送出中、物件是後端回來的建議
   var state = { sc: 'high', ans: {}, called: false, advice: null, saved: false, stamped: false }, t0 = Date.now(), version = null;
@@ -142,29 +144,29 @@ body:not(.testing) .quiz { display: none; }
 
   function renderA() {
     var sc = SC[state.sc], chat = $('chat-a'); chat.textContent = '';
-    if (!sc.a) { chat.appendChild(el('p', 'blank', '今天沒有收到任何訊息。')); return; }
-    var n = el('div', 'note'); n.appendChild(el('span', null, sc.a[0])); n.appendChild(el('span', 'figure', sc.a[1])); chat.appendChild(n);
+    if (!sc.a) { chat.appendChild(el('p', 'blank', T('今天沒有收到任何訊息。', 'No message received today.'))); return; }
+    var n = el('div', 'note'); n.appendChild(el('span', null, P(sc.a[0]))); n.appendChild(el('span', 'figure', sc.a[1])); chat.appendChild(n);
   }
 
   function renderB() {
     var sc = SC[state.sc], chat = $('chat-b'), z = Rules.zoneOf(sc.reading); chat.textContent = '';
     var lead = el('div', 'note');
-    lead.appendChild(el('span', 'verdict ' + (z === 'n' ? 'y' : z), z === 'n' ? '還沒量' : (sc.reading.kind === 'spo2' && z !== 'g' ? '低於範圍' : TAG[z])));
-    lead.appendChild(el('span', null, sc.lead));
-    if (sc.ask) { lead.appendChild(el('b', null, sc.ask)); var ol = el('ol'); sc.qs.forEach(function (q) { ol.appendChild(el('li', null, q.q)); }); lead.appendChild(ol); }
+    lead.appendChild(el('span', 'verdict ' + (z === 'n' ? 'y' : z), z === 'n' ? T('還沒量', 'No reading') : (sc.reading.kind === 'spo2' && z !== 'g' ? T('低於範圍', 'Below range') : TAG(z))));
+    lead.appendChild(el('span', null, P(sc.lead)));
+    if (sc.ask) { lead.appendChild(el('b', null, P(sc.ask))); var ol = el('ol'); sc.qs.forEach(function (q) { ol.appendChild(el('li', null, P(q.q))); }); lead.appendChild(ol); }
     chat.appendChild(lead);
     if (!sc.ask) return;
     if (!state.called) {
-      var call = el('button', 'act', '打電話給阿嬤'); call.type = 'button'; call.id = 'btn-call';
+      var call = el('button', 'act', T('打電話給阿嬤', 'Call Grandma')); call.type = 'button'; call.id = 'btn-call';
       call.addEventListener('click', function () { state.called = true; renderB(); }); chat.appendChild(call); return;
     }
-    chat.appendChild(el('p', 'whisper', '示意：這裡會直接撥號。講完電話，回來勾她的回答。'));
+    chat.appendChild(el('p', 'whisper', T('示意：這裡會直接撥號。講完電話，回來勾她的回答。', 'Demo: this would dial her number. After the call, come back and tick her answers.')));
     var form = el('div', 'note');
     sc.qs.forEach(function (q) {
-      var box = el('div', 'ask'); box.appendChild(el('b', null, q.q)); var picks = el('div', 'picks');
+      var box = el('div', 'ask'); box.appendChild(el('b', null, P(q.q))); var picks = el('div', 'picks');
       q.opts.forEach(function (o, i) {
         var c = el('button', 'pick'); c.type = 'button'; c.id = 'q-' + q.k + '-' + i; c.setAttribute('aria-pressed', state.ans[q.k] === i ? 'true' : 'false');
-        c.appendChild(el('span', 'box')); c.appendChild(el('span', 'word', o));
+        c.appendChild(el('span', 'box')); c.appendChild(el('span', 'word', P(o)));
         c.addEventListener('click', function () {
           if (state.ans[q.k] === i) return; state.ans[q.k] = i; state.advice = null;
           if (Rules.validAnswers(state.sc, state.ans)) submitReport(); else renderB();
@@ -175,37 +177,48 @@ body:not(.testing) .quiz { display: none; }
     });
     chat.appendChild(form);
     if (!state.advice) return;
-    if (state.advice === 'loading') { chat.appendChild(el('p', 'whisper', '正在對照門檻卡…')); return; }
+    if (state.advice === 'loading') { chat.appendChild(el('p', 'whisper', T('正在對照門檻卡…', 'Checking against the threshold card…'))); return; }
     var r = state.advice, out = el('div', 'ruling');
-    out.appendChild(el('p', 'do', r.t)); if (r.extra) out.appendChild(el('p', null, r.extra)); out.appendChild(el('p', 'aside', r.why));
-    var seal = el('div', 'seal ' + r.z); seal.appendChild(el('span', null, SEAL[r.z][0])); seal.appendChild(document.createElement('br')); seal.appendChild(el('span', null, SEAL[r.z][1]));
+    out.appendChild(el('p', 'do', P(r.t))); if (r.extra) out.appendChild(el('p', null, P(r.extra))); out.appendChild(el('p', 'aside', P(r.why)));
+    var seal = el('div', 'seal ' + r.z); seal.appendChild(el('span', null, SEAL(r.z)[0])); seal.appendChild(document.createElement('br')); seal.appendChild(el('span', null, SEAL(r.z)[1]));
     if (state.stamped) seal.style.animation = 'none'; state.stamped = true;
     out.appendChild(seal); chat.appendChild(out);
-    chat.appendChild(el('p', 'whisper', state.saved ? '這次的數字和你的回報已經存進資料庫，回診時醫師看得到。' : '連不到伺服器，這次的建議是在這台手機上算的，沒有存到。'));
+    chat.appendChild(el('p', 'whisper', state.saved ? T('這次的數字和你的回報已經存進資料庫，回診時醫師看得到。', 'This reading and your report are saved to the database. Her doctor can see them at the next visit.') : T('連不到伺服器，這次的建議是在這台手機上算的，沒有存到。', 'The server could not be reached. This advice was worked out on this phone and was not saved.')));
   }
 
   function render() {
-    Array.prototype.forEach.call(document.querySelectorAll('.clock'), function (c) { c.textContent = '今天 ' + SC[state.sc].time; });
+    Array.prototype.forEach.call(document.querySelectorAll('.clock'), function (c) { c.textContent = T('今天 ', 'Today ') + SC[state.sc].time; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-flow-link]'), function (a) { a.setAttribute('href', T('flow.html', 'flow-en.html')); });
     renderA(); renderB();
   }
+  I18N.onChange(function () { state.stamped = true; render(); renderQuiz(); });
   Array.prototype.forEach.call(document.querySelectorAll('input[name="sc"]'), function (r) {
     r.addEventListener('change', function () { state.sc = r.value; state.ans = {}; state.called = false; state.advice = null; state.saved = false; render(); });
   });
 
-  var answered = false;
-  TEST_OPTS.forEach(function (o, i) {
-    var lab = el('label', 'tick'), inp = el('input'); inp.type = 'radio'; inp.name = 'next'; inp.id = 't-' + i;
-    inp.addEventListener('change', function () {
-      var r = $('t-result'), secs = Math.round((Date.now() - t0) / 1000); r.hidden = false;
-      var base = '版本 ' + (version === 'a' ? '甲' : '乙') + '，情境「' + SC[state.sc].name + '」，選了「' + o + '」，從打開到作答 ' + secs + ' 秒。';
-      if (answered) { r.textContent = base + '只記第一次的作答。'; return; }
-      answered = true; r.textContent = base + '儲存中…';
-      post('/api/responses', { version: version, scenario: state.sc, choice: i, seconds: secs })
-        .then(function () { r.textContent = base + '已經存好，謝謝。'; })
-        .catch(function () { r.textContent = base + '沒有存成功，請把這個畫面給施測的人看。'; });
+  var answered = false, chosen = null, quizState = null, quizSecs = 0;
+  function quizText() {
+    if (chosen == null) return '';
+    var base = T('版本 ', 'Version ') + (version === 'a' ? T('甲', 'A') : T('乙', 'B')) + T('，情境「', ', scenario “') + P(SC[state.sc].name) + T('」，選了「', '”, chose “') + P(TEST_OPTS[chosen]) + T('」，從打開到作答 ', '”, ') + quizSecs + T(' 秒。', ' seconds from opening to answering. ');
+    return base + ({ saving: T('儲存中…', 'Saving…'), saved: T('已經存好，謝謝。', 'Saved. Thank you.'), failed: T('沒有存成功，請把這個畫面給施測的人看。', 'Could not save. Please show this screen to the person running the test.'), again: T('只記第一次的作答。', 'Only the first answer is recorded.') })[quizState];
+  }
+  function renderQuiz() {
+    var box = $('t-opts'); box.textContent = '';
+    TEST_OPTS.forEach(function (o, i) {
+      var lab = el('label', 'tick'), inp = el('input'); inp.type = 'radio'; inp.name = 'next'; inp.id = 't-' + i; inp.checked = chosen === i;
+      inp.addEventListener('change', function () {
+        var r = $('t-result'); r.hidden = false;
+        if (answered) { quizState = 'again'; r.textContent = quizText(); return; }
+        answered = true; chosen = i; quizSecs = Math.round((Date.now() - t0) / 1000); quizState = 'saving'; r.textContent = quizText();
+        post('/api/responses', { version: version, scenario: state.sc, choice: i, seconds: quizSecs })
+          .then(function () { quizState = 'saved'; r.textContent = quizText(); })
+          .catch(function () { quizState = 'failed'; r.textContent = quizText(); });
+      });
+      lab.appendChild(inp); lab.appendChild(el('span', 'box')); lab.appendChild(el('span', 'word', P(o))); box.appendChild(lab);
     });
-    lab.appendChild(inp); lab.appendChild(el('span', 'box')); lab.appendChild(el('span', 'word', o)); $('t-opts').appendChild(lab);
-  });
+    if (chosen != null) $('t-result').textContent = quizText();
+  }
+  renderQuiz();
   render();
 })();
 </script>

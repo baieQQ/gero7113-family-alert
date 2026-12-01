@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-title-en="Daily ritual box">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta charset="utf-8">
-<title>每日小儀式盒</title>
+<title data-en="Daily ritual box">每日小儀式盒</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap">
@@ -79,68 +79,73 @@ button:disabled { opacity: .55; cursor: default; }
 <div class="wrap">
   <div class="head">
     <div>
-      <h1>每日小儀式盒</h1>
-      <p class="sub">長輩照舊量血壓、寫本子。盒子負責叫他、讀數字、講意思、通知家人。產品外型示意，不是實機。</p>
+      <a href="./" data-en="Back to family alert" style="color:var(--accent);font-size:14px">回家人端通知</a>
+      <h1 data-en="Daily ritual box">每日小儀式盒</h1>
+      <p class="sub" data-en="She measures and writes in her logbook as before. The box calls her, reads the number, says what it means and notifies the family. A concept for the device, not a working unit.">長輩照舊量血壓、寫本子。盒子負責叫他、讀數字、講意思、通知家人。產品外型示意，不是實機。</p>
     </div>
     <div class="tools">
       <button id="btn-sound" type="button" aria-pressed="true">聲音：開</button>
-      <button id="btn-reset" type="button">重新開始</button>
+      <button type="button" data-lang-toggle>English</button>
+      <button id="btn-reset" type="button" data-en="Restart">重新開始</button>
     </div>
   </div>
 
   <div class="stage" id="stage">
     <canvas id="c" aria-label="盒子的 3D 模型：後面是鬧鐘和喇叭，上方伸出一支相機，墊子上放血壓計和紀錄本，前面一顆大按鈕。可以拖曳旋轉"></canvas>
-    <div class="say" aria-live="polite"><div class="say-box"><span class="say-who">盒子說</span><span id="say"></span></div></div>
-    <div class="hint">拖空白處轉動模型。發亮的地方可以點：鬧鐘、血壓計、大按鈕。</div>
+    <div class="say" aria-live="polite"><div class="say-box"><span class="say-who" data-en="The box says">盒子說</span><span id="say"></span></div></div>
+    <div class="hint" data-en="Drag empty space to rotate. The glowing parts can be clicked: alarm, monitor, big button.">拖空白處轉動模型。發亮的地方可以點：鬧鐘、血壓計、大按鈕。</div>
   </div>
 
   <ol class="steps" id="steps">
-    <li data-s="1">鬧鐘響</li><li data-s="2">長輩量血壓</li><li data-s="3">盒子讀數字</li><li data-s="4">按大按鈕</li><li data-s="5">完成</li>
+    <li data-s="1" data-en="Alarm rings">鬧鐘響</li><li data-s="2" data-en="She measures">長輩量血壓</li><li data-s="3" data-en="Box reads the number">盒子讀數字</li><li data-s="4" data-en="Press the big button">按大按鈕</li><li data-s="5" data-en="Done">完成</li>
   </ol>
 
   <div class="grid">
     <section class="card">
-      <h2>選一個情境，一步一步走</h2>
-      <div class="tools" id="scs" aria-label="情境">
-        <button type="button" data-sc="ok" aria-pressed="true">數字正常</button>
-        <button type="button" data-sc="high" aria-pressed="false">血壓偏高</button>
-        <button type="button" data-sc="messy" aria-pressed="false">本子的字太亂</button>
-        <button type="button" data-sc="none" aria-pressed="false">今天沒量</button>
+      <h2 data-en="Pick a scenario and step through it">選一個情境，一步一步走</h2>
+      <div class="tools" id="scs" aria-label="情境" data-en-label="Scenario">
+        <button type="button" data-sc="ok" aria-pressed="true" data-en="In range">數字正常</button>
+        <button type="button" data-sc="high" aria-pressed="false" data-en="High blood pressure">血壓偏高</button>
+        <button type="button" data-sc="messy" aria-pressed="false" data-en="Messy handwriting">本子的字太亂</button>
+        <button type="button" data-sc="none" aria-pressed="false" data-en="No reading today">今天沒量</button>
       </div>
       <button class="big" id="btn-next" type="button">鬧鐘響</button>
       <dl class="facts">
-        <div><dt>盒子讀哪裡</dt><dd id="f-src"></dd></div>
-        <div><dt>長輩多做的事</dt><dd>按一下大按鈕</dd></div>
-        <div><dt>這個情境</dt><dd id="f-desc"></dd></div>
+        <div><dt data-en="What the box reads">盒子讀哪裡</dt><dd id="f-src"></dd></div>
+        <div><dt data-en="Extra step for her">長輩多做的事</dt><dd data-en="Press the big button once">按一下大按鈕</dd></div>
+        <div><dt data-en="This scenario">這個情境</dt><dd id="f-desc"></dd></div>
       </dl>
     </section>
 
     <section class="card">
-      <h2>家人手機收到的</h2>
+      <h2 data-en="What the family’s phone receives">家人手機收到的</h2>
       <div class="phone">
-        <div class="phone-top"><span>阿嬤的血壓</span><span id="p-time"></span></div>
+        <div class="phone-top"><span data-en="Grandma’s blood pressure">阿嬤的血壓</span><span id="p-time"></span></div>
         <div class="msg" id="p-msg"></div>
         <div class="lines" id="p-lines"></div>
         <div class="acts" id="p-acts" hidden>
-          <button type="button" id="p-call">打電話給阿嬤</button>
-          <button type="button" id="p-more" aria-expanded="false">補充回報</button>
+          <button type="button" id="p-call" data-en="Call Grandma">打電話給阿嬤</button>
+          <button type="button" id="p-more" aria-expanded="false" data-en="Add a report">補充回報</button>
         </div>
         <div class="extra" id="p-extra" hidden>
-          <p class="sub" id="p-callnote" hidden>示意：這裡會直接撥號。</p>
-          <div class="chips"><span>精神</span><button type="button" aria-pressed="false">好</button><button type="button" aria-pressed="false">普通</button><button type="button" aria-pressed="false">不太好</button></div>
-          <div class="chips"><span>胃口</span><button type="button" aria-pressed="false">正常</button><button type="button" aria-pressed="false">吃比較少</button></div>
-          <div class="chips"><span>頭暈</span><button type="button" aria-pressed="false">沒有</button><button type="button" aria-pressed="false">有</button></div>
+          <p class="sub" id="p-callnote" hidden data-en="Demo: this would dial her number.">示意：這裡會直接撥號。</p>
+          <div class="chips"><span data-en="Energy">精神</span><button type="button" aria-pressed="false" data-en="Good">好</button><button type="button" aria-pressed="false" data-en="OK">普通</button><button type="button" aria-pressed="false" data-en="Poor">不太好</button></div>
+          <div class="chips"><span data-en="Appetite">胃口</span><button type="button" aria-pressed="false" data-en="Normal">正常</button><button type="button" aria-pressed="false" data-en="Eating less">吃比較少</button></div>
+          <div class="chips"><span data-en="Dizzy">頭暈</span><button type="button" aria-pressed="false" data-en="No">沒有</button><button type="button" aria-pressed="false" data-en="Yes">有</button></div>
         </div>
       </div>
-      <p class="note">綠黃紅的門檻是示意用的，實際要由醫師替每位長輩設定。</p>
+      <p class="note" data-en="The green, yellow and red thresholds are examples. In practice the doctor sets them for each person.">綠黃紅的門檻是示意用的，實際要由醫師替每位長輩設定。</p>
     </section>
   </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="i18n.js"></script>
 <script>
 (function () {
   'use strict';
+  var TR = I18N.t;
+  I18N.onChange(function () { location.reload(); });
   var $ = function (id) { return document.getElementById(id); };
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var COL = { g: 0x4FA364, y: 0xE0A93B, r: 0xD0503F, off: 0x8C8B84, alarm: 0xF2C14E };
@@ -149,10 +154,10 @@ button:disabled { opacity: .55; cursor: default; }
   var HAND = '"Bradley Hand","Segoe Print","Comic Sans MS",cursive';
 
   var SC = {
-    ok:    { sys: 126, dia: 78, src: 'meter', srcText: '血壓計的螢幕', desc: '量到的數字在範圍內，盒子亮綠燈，家人收到一則平安的通知。' },
-    high:  { sys: 164, dia: 96, src: 'meter', srcText: '血壓計的螢幕', desc: '數字超過醫師設的範圍，盒子亮紅燈，請家人現在打電話。' },
-    messy: { sys: 132, dia: 82, src: 'book', messy: true, srcText: '先讀本子，讀不出來就改讀血壓計的螢幕', desc: '本子上的字太亂，盒子說看不清楚，改看血壓計，流程照常走完。' },
-    none:  { none: true, srcText: '今天沒有東西可以讀', desc: '鬧鐘響了但長輩沒有量。盒子半小時後再叫一次，到中午還沒量就通知家人。' }
+    ok:    { sys: 126, dia: 78, src: 'meter', srcText: TR('血壓計的螢幕', 'The monitor’s screen'), desc: TR('量到的數字在範圍內，盒子亮綠燈，家人收到一則平安的通知。', 'The reading is in range. The box shows a green light and the family gets an all-clear message.') },
+    high:  { sys: 164, dia: 96, src: 'meter', srcText: TR('血壓計的螢幕', 'The monitor’s screen'), desc: TR('數字超過醫師設的範圍，盒子亮紅燈，請家人現在打電話。', 'The reading is above the range her doctor set. The box shows a red light and asks the family to call now.') },
+    messy: { sys: 132, dia: 82, src: 'book', messy: true, srcText: TR('先讀本子，讀不出來就改讀血壓計的螢幕', 'The logbook first; if unreadable, the monitor’s screen'), desc: TR('本子上的字太亂，盒子說看不清楚，改看血壓計，流程照常走完。', 'The handwriting is too messy. The box says it cannot read it, switches to the monitor, and the flow finishes as usual.') },
+    none:  { none: true, srcText: TR('今天沒有東西可以讀', 'Nothing to read today'), desc: TR('鬧鐘響了但長輩沒有量。盒子半小時後再叫一次，到中午還沒量就通知家人。', 'The alarm rang but she did not measure. The box rings again in half an hour and notifies the family if there is still nothing by noon.') }
   };
   function zone(s, d) { if (s >= 160 || s < 90 || d >= 100) return 'r'; if (s >= 135 || d >= 85) return 'y'; return 'g'; }
 
@@ -168,9 +173,9 @@ button:disabled { opacity: .55; cursor: default; }
     if (!sound) return;
     try {
       var s = window.speechSynthesis; if (!s || !window.SpeechSynthesisUtterance) return;
-      s.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = 'zh-TW'; u.rate = 0.9;
+      s.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = TR('zh-TW', 'en-US'); u.rate = 0.9;
       var vs = s.getVoices ? s.getVoices() : [];
-      for (var i = 0; i < vs.length; i++) { if (/zh[-_]TW/i.test(vs[i].lang)) { u.voice = vs[i]; break; } }
+      for (var i = 0; i < vs.length; i++) { if ((I18N.lang === 'en' ? /^en[-_]US/i : /zh[-_]TW/i).test(vs[i].lang)) { u.voice = vs[i]; break; } }
       s.speak(u);
     } catch (e) {}
   }
@@ -250,7 +255,7 @@ button:disabled { opacity: .55; cursor: default; }
     P.clock = tex(512, 220, function (x, w, h) {
       x.fillStyle = '#23262B'; x.fillRect(0, 0, w, h);
       x.fillStyle = '#F4F1EA'; x.font = '700 120px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(state.clock, w / 2, 82);
-      var today = (new Date().getDay() + 6) % 7, past = ['g', 'g', 'y', 'g', 'g', 'g', 'g'], names = ['一', '二', '三', '四', '五', '六', '日'];
+      var today = (new Date().getDay() + 6) % 7, past = ['g', 'g', 'y', 'g', 'g', 'g', 'g'], names = TR(['一', '二', '三', '四', '五', '六', '日'], ['M', 'T', 'W', 'T', 'F', 'S', 'S']);
       for (var i = 0; i < 7; i++) {
         var cx = 76 + i * 60, z = i < today ? past[i] : (i === today && state.step === 4 && state.z !== 'n' ? state.z : null);
         x.fillStyle = z ? CSSZ[z] : '#5B6068'; x.beginPath(); x.arc(cx, 170, 13, 0, Math.PI * 2); x.fill();
@@ -280,14 +285,14 @@ button:disabled { opacity: .55; cursor: default; }
     P.meter = tex(384, 256, function (x, w, h) {
       x.fillStyle = '#C3CDBF'; x.fillRect(0, 0, w, h);
       var m = state.meter; x.fillStyle = '#1E2420'; x.textBaseline = 'middle';
-      x.font = '500 26px ' + FONT; x.textAlign = 'left'; x.fillText('收縮壓', 18, 70); x.fillText('舒張壓', 18, 186);
+      x.font = '500 26px ' + FONT; x.textAlign = 'left'; x.fillText(TR('收縮壓', 'SYS'), 18, 70); x.fillText(TR('舒張壓', 'DIA'), 18, 186);
       x.font = '700 104px ' + FONT; x.textAlign = 'right'; x.fillText(m ? String(m.sys) : '---', w - 18, 72); x.fillText(m ? String(m.dia) : '---', w - 18, 188);
     });
     var ms = flat(0.6, 0.4, P.meter.tex); ms.position.set(-0.12, 0.302, -0.06); tag(ms, 'meter'); mg.add(ms);
     var mbtn = new T.Mesh(new T.CylinderGeometry(0.08, 0.08, 0.03, 24), std(0x4A7FB5, 0.5)); mbtn.position.set(0.33, 0.31, 0.02); tag(mbtn, 'meter'); mg.add(mbtn);
     var cuff = new T.Mesh(new T.CylinderGeometry(0.2, 0.2, 0.5, 32, 1, true), new T.MeshStandardMaterial({ color: 0x7D8B99, roughness: 0.9, side: T.DoubleSide }));
     cuff.rotation.z = Math.PI / 2; cuff.rotation.y = 0.5; cuff.position.set(-1.45, Y0 + 0.2, -0.5); cuff.castShadow = true; scene.add(cuff);
-    var ml = label('血壓計', 0.5, 0.14, 44); ml.position.set(mx, Y0 + 0.004, mz + 0.56); scene.add(ml);
+    var ml = label(TR('血壓計', 'Monitor'), 0.5, 0.14, 44); ml.position.set(mx, Y0 + 0.004, mz + 0.56); scene.add(ml);
     rings.meter = ring(0.72); rings.meter.position.set(mx, Y0 + 0.012, mz); scene.add(rings.meter);
     TARGET.meter = new T.Vector3(mx - 0.1, Y0 + 0.3, mz - 0.05);
 
@@ -296,10 +301,10 @@ button:disabled { opacity: .55; cursor: default; }
     var cover = rbox(1.08, 0.04, 1.42, 0.03, std(0xB9A37A, 0.9)); bgp.add(cover);
     P.book = tex(512, 680, function (x, w, h) {
       x.fillStyle = '#FBF8F0'; x.fillRect(0, 0, w, h);
-      x.fillStyle = '#3A342B'; x.font = '700 30px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('血壓紀錄', w / 2, 34);
+      x.fillStyle = '#3A342B'; x.font = '700 30px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(TR('血壓紀錄', 'BP log'), w / 2, 34);
       var cols = [20, 130, 310, 492], top = 64, rh = 86;
       x.strokeStyle = '#9A958B'; x.lineWidth = 2; x.font = '500 22px ' + FONT; x.fillStyle = '#6B655B';
-      ['日期', '收縮壓', '舒張壓'].forEach(function (t, i) { x.fillText(t, (cols[i] + cols[i + 1]) / 2, top + 20); });
+      [TR('日期', 'Date'), TR('收縮壓', 'SYS'), TR('舒張壓', 'DIA')].forEach(function (t, i) { x.fillText(t, (cols[i] + cols[i + 1]) / 2, top + 20); });
       for (var r = 0; r <= 7; r++) { var y = top + 40 + r * rh; x.beginPath(); x.moveTo(cols[0], y); x.lineTo(cols[3], y); x.stroke(); }
       cols.forEach(function (c) { x.beginPath(); x.moveTo(c, top); x.lineTo(c, top + 40 + 7 * rh); x.stroke(); });
       x.beginPath(); x.moveTo(cols[0], top); x.lineTo(cols[3], top); x.stroke();
@@ -312,14 +317,14 @@ button:disabled { opacity: .55; cursor: default; }
     });
     var page = flat(0.98, 1.3, P.book.tex); page.position.y = 0.043; bgp.add(page);
     var pen = new T.Mesh(new T.CylinderGeometry(0.022, 0.022, 0.7, 12), std(0x2B4C8C, 0.4)); pen.rotation.z = Math.PI / 2; pen.rotation.y = 1.15; pen.position.set(bx + 0.72, Y0 + 0.03, bz + 0.2); pen.castShadow = true; scene.add(pen);
-    var bl = label('紀錄本', 0.5, 0.14, 44); bl.position.set(bx - 0.05, Y0 + 0.004, bz + 0.86); scene.add(bl);
+    var bl = label(TR('紀錄本', 'Logbook'), 0.5, 0.14, 44); bl.position.set(bx - 0.05, Y0 + 0.004, bz + 0.86); scene.add(bl);
     TARGET.book = new T.Vector3(bx - 0.02, Y0 + 0.05, bz + 0.12);
 
     // 大按鈕
     var bb = new T.Mesh(new T.CylinderGeometry(0.3, 0.32, 0.05, 48), std(0xF7F3EA, 0.6)); bb.position.set(0, Y0 + 0.025, 0.98); bb.castShadow = true; scene.add(bb);
     capGroup = new T.Group(); capGroup.position.set(0, Y0 + 0.05, 0.98); scene.add(capGroup);
     var cap = new T.Mesh(new T.CylinderGeometry(0.24, 0.25, 0.1, 48), std(0x3F8F5B, 0.45)); cap.position.y = 0.05; cap.castShadow = true; tag(cap, 'btn'); capGroup.add(cap);
-    var ct = tex(256, 256, function (x, w) { x.fillStyle = '#FFFFFF'; x.font = '700 120px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('對', w / 2, w / 2 + 6); });
+    var ct = tex(256, 256, function (x, w) { x.fillStyle = '#FFFFFF'; x.font = '700 120px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(TR('對', 'OK'), w / 2, w / 2 + 6); });
     var cm = new T.Mesh(new T.CircleGeometry(0.2, 40), new T.MeshBasicMaterial({ map: ct.tex, transparent: true })); cm.rotation.x = -Math.PI / 2; cm.position.y = 0.1012; tag(cm, 'btn'); capGroup.add(cm);
     rings.btn = ring(0.37); rings.btn.position.set(0, Y0 + 0.012, 0.98); scene.add(rings.btn);
 
@@ -385,76 +390,76 @@ button:disabled { opacity: .55; cursor: default; }
   function paint(name) { if (P[name]) P[name].paint(); }
   function next() {
     if (state.busy) return; var sc = SC[state.sc];
-    if (state.step === 0) { state.step = 1; state.clock = '07:30'; state.lamp = 'alarm'; paint('clock'); speak('七點半了，早安。該量血壓了。'); chime('alarm'); }
+    if (state.step === 0) { state.step = 1; state.clock = '07:30'; state.lamp = 'alarm'; paint('clock'); speak(TR('七點半了，早安。該量血壓了。', 'It is seven thirty. Good morning. Time to measure your blood pressure.')); chime('alarm'); }
     else if (state.step === 1) {
-      if (sc.none) { state.step = 2; state.clock = '08:00'; paint('clock'); speak('還沒量到。我半小時後再叫你一次。'); chime('alarm'); }
+      if (sc.none) { state.step = 2; state.clock = '08:00'; paint('clock'); speak(TR('還沒量到。我半小時後再叫你一次。', 'No reading yet. I will call you again in half an hour.')); chime('alarm'); }
       else { measure(); }
     }
-    else if (state.step === 2) { state.step = 4; state.clock = '12:00'; state.z = 'n'; state.lamp = 'off'; paint('clock'); speak('中午了，今天還沒量血壓。我跟家人說一聲。'); phone(); }
+    else if (state.step === 2) { state.step = 4; state.clock = '12:00'; state.z = 'n'; state.lamp = 'off'; paint('clock'); speak(TR('中午了，今天還沒量血壓。我跟家人說一聲。', 'It is noon and there is no reading today. I will let your family know.')); phone(); }
     else if (state.step === 3) { confirm(); }
     else { reset(state.sc); return; }
     ui();
   }
   function measure() {
-    var sc = SC[state.sc]; state.busy = true; state.lamp = 'off'; state.anim = performance.now(); $('say').textContent = '（長輩自己量血壓，量完照舊寫進本子。）'; ui();
+    var sc = SC[state.sc]; state.busy = true; state.lamp = 'off'; state.anim = performance.now(); $('say').textContent = TR('（長輩自己量血壓，量完照舊寫進本子。）', '(She measures on her own and writes it in the logbook as usual.)'); ui();
     later(1500, function () { state.wrote = true; paint('book'); });
     later(2500, function () { scan(sc.src); });
   }
   function scan(src) {
-    state.scan = src; $('say').textContent = src === 'book' ? '（相機在讀本子上今天那一格。）' : '（相機在讀血壓計的螢幕。）'; ui();
+    state.scan = src; $('say').textContent = src === 'book' ? TR('（相機在讀本子上今天那一格。）', '(The camera is reading today’s row in the logbook.)') : TR('（相機在讀血壓計的螢幕。）', '(The camera is reading the monitor’s screen.)'); ui();
     later(1500, function () {
       var sc = SC[state.sc];
-      if (src === 'book' && sc.messy) { state.scan = null; state.fallback = true; speak('本子上今天的字我看不清楚。沒關係，我直接看血壓計的螢幕。'); later(2600, function () { scan('meter'); }); return; }
+      if (src === 'book' && sc.messy) { state.scan = null; state.fallback = true; speak(TR('本子上今天的字我看不清楚。沒關係，我直接看血壓計的螢幕。', 'I cannot read today’s handwriting. Never mind, I will read the monitor’s screen.')); later(2600, function () { scan('meter'); }); return; }
       state.scan = null; state.read = { sys: sc.sys, dia: sc.dia }; state.step = 3; state.busy = false; state.clock = '07:34'; paint('clock');
-      speak('我看到 ' + sc.sys + ' 和 ' + sc.dia + '，對嗎？對的話按一下大按鈕。'); ui();
+      speak(TR('我看到 ', 'I see ') + sc.sys + TR(' 和 ', ' and ') + sc.dia + TR('，對嗎？對的話按一下大按鈕。', '. Is that right? If so, press the big button.')); ui();
     });
   }
   function confirm() {
     btnPress = 1; var r = state.read, z = zone(r.sys, r.dia); state.z = z; state.lamp = z; state.step = 4; paint('clock');
-    speak(z === 'g' ? '今天的血壓在醫師說的範圍裡。我會跟家人說你今天量好了，明天見。' :
-          z === 'y' ? '今天比範圍高一點。休息五分鐘再量一次，我等你。' :
-                      '今天的血壓超過醫師說的範圍。我已經通知家人，人不舒服的話現在就打電話。');
+    speak(z === 'g' ? TR('今天的血壓在醫師說的範圍裡。我會跟家人說你今天量好了，明天見。', 'Today’s blood pressure is within the range your doctor set. I will tell your family you measured today. See you tomorrow.') :
+          z === 'y' ? TR('今天比範圍高一點。休息五分鐘再量一次，我等你。', 'A little above the range today. Rest for five minutes and measure again. I will wait.') :
+                      TR('今天的血壓超過醫師說的範圍。我已經通知家人，人不舒服的話現在就打電話。', 'Today’s blood pressure is above the range your doctor set. I have notified your family. If you feel unwell, call now.'));
     chime(z); phone();
   }
   function reset(sc) {
     clearTimers(); state = fresh(sc || state.sc);
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
     ['clock', 'meter', 'book'].forEach(paint);
-    $('p-msg').textContent = '今天還沒有通知。'; $('p-msg').removeAttribute('data-z'); $('p-lines').textContent = ''; $('p-time').textContent = '';
+    $('p-msg').textContent = TR('今天還沒有通知。', 'No notification yet today.'); $('p-msg').removeAttribute('data-z'); $('p-lines').textContent = ''; $('p-time').textContent = '';
     $('p-acts').hidden = true; $('p-extra').hidden = true; $('p-callnote').hidden = true; $('p-more').setAttribute('aria-expanded', 'false');
     Array.prototype.forEach.call(document.querySelectorAll('.chips button'), function (b) { b.setAttribute('aria-pressed', 'false'); });
-    $('say').textContent = '現在是早上七點二十五分。按「鬧鐘響」開始。'; ui();
+    $('say').textContent = TR('現在是早上七點二十五分。按「鬧鐘響」開始。', 'It is 7:25 in the morning. Press “Alarm rings” to start.'); ui();
   }
   function ui() {
     var sc = SC[state.sc], s = state.step, on = state.busy ? (state.scan || state.fallback ? 3 : 2) : s === 1 ? 2 : s === 2 ? 2 : s === 3 ? 4 : s === 4 ? 5 : 0;
     Array.prototype.forEach.call($('steps').children, function (li) { var n = +li.getAttribute('data-s'); li.setAttribute('data-on', on === n ? '1' : '0'); li.setAttribute('data-done', (on > n || (s >= 1 && n === 1)) ? '1' : '0'); });
     var b = $('btn-next'); b.disabled = state.busy;
-    b.textContent = state.busy ? '盒子正在讀…' : s === 0 ? '鬧鐘響（早上七點半）' : s === 1 ? (sc.none ? '長輩沒有量，過半小時' : '長輩量血壓，寫進本子') : s === 2 ? '還是沒量，時間到中午' : s === 3 ? '長輩按大按鈕' : '重來一次';
+    b.textContent = state.busy ? TR('盒子正在讀…', 'The box is reading…') : s === 0 ? TR('鬧鐘響（早上七點半）', 'Alarm rings (7:30 am)') : s === 1 ? (sc.none ? TR('長輩沒有量，過半小時', 'She does not measure; half an hour passes') : TR('長輩量血壓，寫進本子', 'She measures and writes it in the logbook')) : s === 2 ? TR('還是沒量，時間到中午', 'Still no reading; it is now noon') : s === 3 ? TR('長輩按大按鈕', 'She presses the big button') : TR('重來一次', 'Start over');
     $('f-src').textContent = sc.srcText; $('f-desc').textContent = sc.desc;
     Array.prototype.forEach.call($('scs').children, function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-sc') === state.sc ? 'true' : 'false'); });
   }
   function phone() {
     var z = state.z, sc = SC[state.sc], msg = $('p-msg'); msg.setAttribute('data-z', z);
-    $('p-time').textContent = '今天 ' + (z === 'n' ? '12:00' : '07:34');
-    msg.textContent = z === 'g' ? '阿嬤今天量了血壓，在範圍內。' : z === 'y' ? '阿嬤今天的血壓比範圍高一點，盒子請她休息後再量一次。有空打個電話問問。' :
-      z === 'r' ? '阿嬤今天的血壓超過醫師設的範圍，請現在打電話確認。' : '阿嬤今天到中午都還沒量血壓。有空打個電話問問。';
+    $('p-time').textContent = TR('今天 ', 'Today ') + (z === 'n' ? '12:00' : '07:34');
+    msg.textContent = z === 'g' ? TR('阿嬤今天量了血壓，在範圍內。', 'Grandma measured her blood pressure today. In range.') : z === 'y' ? TR('阿嬤今天的血壓比範圍高一點，盒子請她休息後再量一次。有空打個電話問問。', 'Grandma’s blood pressure is a little above the range today. The box asked her to rest and measure again. Give her a call when you can.') :
+      z === 'r' ? TR('阿嬤今天的血壓超過醫師設的範圍，請現在打電話確認。', 'Grandma’s blood pressure today is above the range her doctor set. Please call her now.') : TR('阿嬤今天到中午都還沒量血壓。有空打個電話問問。', 'No blood pressure reading from Grandma by noon. Give her a call when you can.');
     var L = $('p-lines'); L.textContent = '';
     function line(name, val, zz) { var row = document.createElement('div'), a = document.createElement('span'), b = document.createElement('span'); if (zz) { var d = document.createElement('span'); d.className = 'dot'; if (zz !== 'n') d.setAttribute('data-z', zz); a.appendChild(d); } a.appendChild(document.createTextNode(name)); b.textContent = val; row.appendChild(a); row.appendChild(b); L.appendChild(row); }
-    if (z === 'n') { line('血壓', '沒量', 'n'); line('鬧鐘', '07:30、08:00 各叫一次'); }
-    else { line('血壓', state.read.sys + ' / ' + state.read.dia, z); line('數字來源', state.fallback ? '血壓計螢幕（本子的字讀不出來）' : '血壓計螢幕'); line('長輩確認', '已按大按鈕'); }
+    if (z === 'n') { line(TR('血壓', 'Blood pressure'), TR('沒量', 'none'), 'n'); line(TR('鬧鐘', 'Alarm'), TR('07:30、08:00 各叫一次', 'rang at 07:30 and 08:00')); }
+    else { line(TR('血壓', 'Blood pressure'), state.read.sys + ' / ' + state.read.dia, z); line(TR('數字來源', 'Source'), state.fallback ? TR('血壓計螢幕（本子的字讀不出來）', 'monitor screen (logbook unreadable)') : TR('血壓計螢幕', 'monitor screen')); line(TR('長輩確認', 'Confirmed by her'), TR('已按大按鈕', 'pressed the big button')); }
     $('p-acts').hidden = false;
   }
 
   Array.prototype.forEach.call($('scs').children, function (b) { b.addEventListener('click', function () { reset(b.getAttribute('data-sc')); }); });
   $('btn-next').addEventListener('click', next);
   $('btn-reset').addEventListener('click', function () { reset(state.sc); });
-  $('btn-sound').addEventListener('click', function () { sound = !sound; this.setAttribute('aria-pressed', sound ? 'true' : 'false'); this.textContent = '聲音：' + (sound ? '開' : '關'); if (!sound) { try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} } });
+  $('btn-sound').addEventListener('click', function () { sound = !sound; this.setAttribute('aria-pressed', sound ? 'true' : 'false'); this.textContent = TR('聲音：', 'Sound: ') + (sound ? TR('開', 'on') : TR('關', 'off')); if (!sound) { try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} } });
   $('p-call').addEventListener('click', function () { $('p-extra').hidden = false; $('p-callnote').hidden = false; });
   $('p-more').addEventListener('click', function () { var open = this.getAttribute('aria-expanded') !== 'true'; this.setAttribute('aria-expanded', open ? 'true' : 'false'); $('p-extra').hidden = !open; });
   Array.prototype.forEach.call(document.querySelectorAll('.chips'), function (grp) { grp.addEventListener('click', function (e) { if (e.target.tagName !== 'BUTTON') return; Array.prototype.forEach.call(grp.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b === e.target ? 'true' : 'false'); }); }); });
 
   if (has3d) { try { build(); } catch (e) { has3d = false; } }
-  if (!has3d) { document.querySelector('.hint').textContent = '這個瀏覽器畫不出 3D 模型，下面的按鈕還是可以走完整個流程。'; }
+  if (!has3d) { document.querySelector('.hint').textContent = TR('這個瀏覽器畫不出 3D 模型，下面的按鈕還是可以走完整個流程。', 'This browser cannot draw the 3D model. The buttons below still run the whole flow.'); }
   reset('ok');
 })();
 </script>

@@ -33,6 +33,6 @@ module.exports = handler({
       s.n += 1; s.choices[r.choice] += 1; sums[r.version] += r.seconds;
     }
     for (const v of ['a', 'b']) if (stats[v].n) stats[v].avgSeconds = Math.round(sums[v] / stats[v].n);
-    reply(200, { total: rows.length, options: Rules.TEST_OPTS, stats });
+    reply(200, { total: rows.length, stats });
   },
 });
