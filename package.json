@@ -1,0 +1,8 @@
+{
+  "name": "gero7113-family-alert",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GERO7113 期末專題：長輩在家量到的數字，變成家人的下一步",
+  "scripts": { "dev": "vercel dev", "test": "node test/rules.test.js" },
+  "engines": { "node": ">=18" }
+}

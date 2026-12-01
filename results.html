@@ -1,0 +1,157 @@
+<meta charset="utf-8">
+<title>測試結果與紀錄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* 版面：上面選情境和版本，左邊是家人的手機畫面，右邊是醫師填的門檻卡和這個版本的說明 */
+:root {
+  --bg: #ECEDEA; --surface: #F6F7F4; --fg: #2B2E33; --muted: #4E545D; --line: #D3D6D9; --accent: #3F63A8;
+  --ok: #4F8F60; --warn: #9A6C0C; --bad: #B8483A; --ok-soft: #DDEBDF; --warn-soft: #F3E6C8; --bad-soft: #F2DDD9;
+  --phone: #DADCD7; --bubble: #FFFFFF; --paper: #FBF8F0;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1D1F22; --surface: #25282C; --fg: #E3E4E1; --muted: #A0A6AE; --line: #3B3F45; --accent: #8EA8DA;
+    --ok: #7FC090; --warn: #E0B552; --bad: #E3918A; --ok-soft: #24332A; --warn-soft: #3A321E; --bad-soft: #3A2826;
+    --phone: #17191B; --bubble: #2E3237; --paper: #2A2823; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1D1F22; --surface: #25282C; --fg: #E3E4E1; --muted: #A0A6AE; --line: #3B3F45; --accent: #8EA8DA;
+  --ok: #7FC090; --warn: #E0B552; --bad: #E3918A; --ok-soft: #24332A; --warn-soft: #3A321E; --bad-soft: #3A2826;
+  --phone: #17191B; --bubble: #2E3237; --paper: #2A2823; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 1000px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 56px; display: grid; gap: 20px; }
+h1, h2, h3, p, ul { margin: 0; }
+h1 { font-size: 26px; font-weight: 700; line-height: 1.3; }
+h2 { font-size: 17px; font-weight: 700; }
+h3 { font-size: 15px; font-weight: 700; }
+.sub { color: var(--muted); font-size: 15px; }
+.note { color: var(--muted); font-size: 13px; }
+button { font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.pick { display: grid; gap: 10px; }
+.pick > div { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pick .lab { width: 3.2em; color: var(--muted); font-size: 14px; }
+.grid { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 24px; align-items: start; }
+
+.phone { background: var(--phone); border-radius: 26px; padding: 14px 12px 18px; display: grid; gap: 10px; min-width: 0; }
+.bar { display: flex; justify-content: space-between; align-items: baseline; padding: 2px 8px; }
+.bar b { font-size: 16px; } .bar span { font-size: 13px; color: var(--muted); }
+.chat { display: grid; gap: 10px; align-content: start; min-height: 420px; padding: 4px; }
+.bub { background: var(--bubble); border-radius: 14px; padding: 10px 12px; display: grid; gap: 8px; max-width: 94%; overflow-wrap: anywhere; }
+.bub.me { justify-self: end; background: var(--accent); color: var(--bg); }
+.bub.sys { justify-self: center; background: transparent; color: var(--muted); font-size: 13px; padding: 0; }
+.bub ol { margin: 0; padding-left: 1.3em; }
+.bub[data-z="g"] { background: var(--ok-soft); } .bub[data-z="y"] { background: var(--warn-soft); } .bub[data-z="r"] { background: var(--bad-soft); }
+.num { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.call { justify-self: start; border-color: var(--accent); color: var(--accent); font-weight: 700; background: var(--bubble); }
+.q { display: grid; gap: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { padding: 4px 10px; font-size: 14px; background: var(--bubble); }
+.empty { color: var(--muted); text-align: center; padding-block: 60px; font-size: 15px; }
+
+.side { display: grid; gap: 20px; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 10px; }
+.paper { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 16px; display: grid; gap: 10px; }
+.paper table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.paper th, .paper td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+.paper th { font-weight: 500; color: var(--muted); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.dot.g { background: var(--ok); } .dot.y { background: var(--warn); } .dot.r { background: var(--bad); }
+.paper ul { padding-left: 1.2em; font-size: 14px; }
+
+.test { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 10px; }
+.test label { display: flex; gap: 8px; align-items: center; }
+.test input { width: 20px; height: 20px; accent-color: var(--accent); }
+.result { border-top: 1px solid var(--line); padding-top: 10px; font-variant-numeric: tabular-nums; }
+body.testing .pick, body.testing .side, body.testing .lead { display: none; }
+body.testing .grid { grid-template-columns: minmax(0, 380px); justify-content: center; }
+body:not(.testing) .test { display: none; }
+
+@media (max-width: 760px) {
+  .wrap { padding-inline: 16px; padding-block: 20px 40px; }
+  h1 { font-size: 22px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
+.nav { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
+.nav a { color: var(--accent); }
+body.testing .nav { display: none; }
+
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 500; }
+td.n, th.n { text-align: right; }
+.scroll { overflow-x: auto; }
+.week { display: flex; flex-wrap: wrap; gap: 6px; }
+.week span { display: grid; justify-items: center; gap: 2px; font-size: 12px; color: var(--muted); }
+.week i { width: 16px; height: 16px; border-radius: 50%; background: var(--line); }
+.week i.g { background: var(--ok); } .week i.y { background: var(--warn); } .week i.r { background: var(--bad); }
+</style>
+
+<div class="wrap">
+  <div style="display:grid;gap:4px">
+    <h1>測試結果與紀錄</h1>
+    <p class="sub">這一頁的內容都是從資料庫讀出來的。</p>
+  </div>
+  <nav class="nav" aria-label="其他頁面"><a href="./">家人端通知</a><a href="flow.html">畫面流程</a><a href="flow-en.html">UI flow (English)</a><a href="box.html">盒子外型示意</a></nav>
+
+  <section class="card">
+    <h2>同學扮家人的作答</h2>
+    <p class="sub" id="s-total">讀取中…</p>
+    <div class="scroll"><table id="t-stats"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>最近 14 筆量測</h2>
+    <div class="week" id="week"></div>
+    <p class="note">前 13 筆是建資料庫時放進去的假資料，之後每送出一次回報會多一筆。</p>
+  </section>
+
+  <section class="card">
+    <h2>家人的回報</h2>
+    <div class="scroll"><table id="t-reports"></table></div>
+  </section>
+</div>
+
+<script src="rules.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function row(cells, tag) { var tr = el('tr'); cells.forEach(function (c) { var td = el(tag || 'td', typeof c === 'number' ? 'n' : null, String(c)); tr.appendChild(td); }); return tr; }
+  function get(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function value(r) { return !r ? '' : r.kind === 'none' ? '沒量' : r.kind === 'spo2' ? r.spo2 + '%' : r.sys + ' / ' + r.dia; }
+  function when(s) { var d = new Date(s); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+
+  get('/api/responses').then(function (d) {
+    $('s-total').textContent = '共 ' + d.total + ' 筆。甲版只給數字，乙版給數字加下一步。';
+    var t = $('t-stats'); var h = row(['選了什麼', '甲版', '乙版'], 'th'); h.children[1].className = 'n'; h.children[2].className = 'n'; t.appendChild(h);
+    d.options.forEach(function (o, i) { t.appendChild(row([o, d.stats.a.choices[i], d.stats.b.choices[i]])); });
+    t.appendChild(row(['作答人數', d.stats.a.n, d.stats.b.n]));
+    t.appendChild(row(['平均花幾秒', d.stats.a.avgSeconds == null ? '沒有資料' : d.stats.a.avgSeconds, d.stats.b.avgSeconds == null ? '沒有資料' : d.stats.b.avgSeconds]));
+  }).catch(function () { $('s-total').textContent = '讀不到資料。'; });
+
+  get('/api/readings').then(function (d) {
+    var w = $('week'); d.readings.slice().reverse().forEach(function (r) {
+      var s = el('span'); s.appendChild(el('i', r.zone === 'n' ? null : r.zone)); s.appendChild(document.createTextNode(value(r))); w.appendChild(s);
+    });
+  }).catch(function () { $('week').textContent = '讀不到資料。'; });
+
+  get('/api/reports').then(function (d) {
+    var t = $('t-reports');
+    if (!d.reports.length) { t.appendChild(row(['還沒有回報。到家人端通知走一次乙版，這裡就會出現。'])); return; }
+    t.appendChild(row(['時間', '情境', '量到的', '家人問到的', '給的建議'], 'th'));
+    d.reports.forEach(function (r) {
+      var sc = Rules.SCENARIOS[r.scenario], said = sc.qs.map(function (q) { return q.opts[r.answers[q.k]]; }).join('、');
+      t.appendChild(row([when(r.created_at), sc.name, value(r.readings), said, r.advice]));
+    });
+  }).catch(function () { $('t-reports').appendChild(row(['讀不到資料。'])); });
+})();
+</script>

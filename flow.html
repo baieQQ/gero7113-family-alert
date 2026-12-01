@@ -1,0 +1,132 @@
+<meta charset="utf-8">
+<title>家人端畫面流程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* 版面：一條流程一列，每列由左到右是幾張手機畫面，中間用箭頭和動作說明接起來，窄螢幕自動換行 */
+:root {
+  --bg: #ECEDEA; --surface: #F6F7F4; --fg: #2B2E33; --muted: #4E545D; --line: #D3D6D9; --accent: #3F63A8;
+  --ok: #4F8F60; --warn: #9A6C0C; --bad: #B8483A; --ok-soft: #DDEBDF; --warn-soft: #F3E6C8; --bad-soft: #F2DDD9;
+  --phone: #DADCD7; --screen: #FFFFFF;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1D1F22; --surface: #25282C; --fg: #E3E4E1; --muted: #A0A6AE; --line: #3B3F45; --accent: #8EA8DA;
+    --ok: #7FC090; --warn: #E0B552; --bad: #E3918A; --ok-soft: #24332A; --warn-soft: #3A321E; --bad-soft: #3A2826;
+    --phone: #17191B; --screen: #2E3237; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1D1F22; --surface: #25282C; --fg: #E3E4E1; --muted: #A0A6AE; --line: #3B3F45; --accent: #8EA8DA;
+  --ok: #7FC090; --warn: #E0B552; --bad: #E3918A; --ok-soft: #24332A; --warn-soft: #3A321E; --bad-soft: #3A2826;
+  --phone: #17191B; --screen: #2E3237; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 56px; display: grid; gap: 28px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 26px; font-weight: 700; line-height: 1.3; }
+h2 { font-size: 18px; font-weight: 700; }
+.sub { color: var(--muted); font-size: 15px; }
+a { color: var(--accent); }
+.lane { display: grid; gap: 12px; border-top: 1px solid var(--line); padding-top: 20px; }
+.lane-head { display: grid; gap: 2px; }
+.flow { display: flex; flex-wrap: wrap; gap: 12px 6px; align-items: flex-start; }
+.step { display: grid; gap: 6px; width: 170px; }
+.cap { font-size: 13px; color: var(--muted); display: flex; gap: 6px; align-items: baseline; }
+.cap b { color: var(--fg); font-variant-numeric: tabular-nums; }
+.phone { background: var(--phone); border-radius: 16px; padding: 8px 7px 10px; }
+.screen { background: var(--screen); border-radius: 10px; padding: 9px; min-height: 216px; display: grid; gap: 6px; align-content: start; font-size: 13px; line-height: 1.45; }
+.screen .t { font-weight: 700; font-size: 13px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.screen .n { font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.screen .b { border: 1px solid var(--accent); color: var(--accent); border-radius: 6px; padding: 3px 8px; text-align: center; font-weight: 700; }
+.screen .z { border-radius: 6px; padding: 5px 7px; }
+.z.g { background: var(--ok-soft); } .z.y { background: var(--warn-soft); } .z.r { background: var(--bad-soft); }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chips span { border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; font-size: 12px; }
+.chips span.on { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.week { display: flex; gap: 5px; }
+.week i { width: 13px; height: 13px; border-radius: 50%; background: var(--line); }
+.week i.g { background: var(--ok); } .week i.y { background: var(--warn); } .week i.r { background: var(--bad); }
+.m { color: var(--muted); font-size: 12px; }
+.arrow { align-self: center; display: grid; justify-items: center; gap: 2px; width: 50px; color: var(--muted); font-size: 12px; text-align: center; padding-top: 24px; }
+.arrow::before { content: "→"; font-size: 22px; line-height: 1; color: var(--fg); }
+@media (max-width: 560px) {
+  .wrap { padding-inline: 16px; padding-block: 20px 40px; }
+  h1 { font-size: 22px; }
+  .step { width: calc(50% - 40px); min-width: 150px; }
+  .arrow { width: 40px; }
+}
+</style>
+
+<div class="wrap">
+  <div style="display:grid;gap:4px">
+    <h1>家人端畫面流程</h1>
+    <p class="sub">不在身邊的家人，從第一次設定到回診前會看到的畫面。編號用來討論時指畫面。可以點的版本在 <a href="./">家人端通知原型</a>，那裡做了 C 和 D 兩條。</p>
+  </div>
+  <div id="lanes" style="display:grid;gap:28px"></div>
+</div>
+
+<script>
+(function () {
+  var L = [
+    { id: 'A', title: '第一次設定', desc: '回診那天在診間或回家後做一次。', steps: [
+      { cap: '加入', s: [['t', '加入阿嬤的家'], ['p', '輸入邀請碼，或掃阿嬤那台機器上的條碼。'], ['b', '加入']] },
+      { go: '加入後' },
+      { cap: '看門檻卡', s: [['t', '阿嬤的門檻卡'], ['z', 'g', '血壓 135 / 85 以下'], ['z', 'y', '135 到 159'], ['z', 'r', '160 以上'], ['m', '醫師 11/20 填。家人只能看，不能改。']] },
+      { go: '下一步' },
+      { cap: '誰先接', s: [['t', '通知順序'], ['p', '1. 我（孫子）'], ['p', '2. 媽媽'], ['m', '30 分鐘沒人處理，換下一位。'], ['b', '完成']] }
+    ] },
+    { id: 'B', title: '數字在範圍內', desc: '大多數的日子。不打擾，只留一則安靜的通知。', steps: [
+      { cap: '安靜通知', s: [['t', '通知'], ['z', 'g', '阿嬤今天量了血壓，在範圍內。'], ['m', '不會響鈴。']] },
+      { go: '點開' },
+      { cap: '首頁', s: [['t', '阿嬤這一週'], ['week', ['g', 'g', 'y', 'g', 'g', '', '']], ['n', '126 / 78'], ['m', '今天 07:32'], ['b', '看全部紀錄']] }
+    ] },
+    { id: 'C', title: '數字超過範圍', desc: '主要流程。通知直接寫下一步，回報後給明確建議。', steps: [
+      { cap: '通知', s: [['t', '通知'], ['z', 'r', '阿嬤今天的血壓是 164 / 96，比醫師設的範圍高。'], ['p', '請現在打電話，問三件事。'], ['b', '打電話給阿嬤']] },
+      { go: '按打電話' },
+      { cap: '通話中', s: [['t', '電話裡要問'], ['p', '1. 有沒有頭暈、胸悶、手腳沒力'], ['p', '2. 藥吃了沒'], ['p', '3. 休息 15 分鐘再量是多少'], ['m', '問題留在畫面上，邊講邊看。']] },
+      { go: '講完' },
+      { cap: '回報', s: [['t', '她怎麼說'], ['p', '狀況'], ['chips', [['都沒有', 1], ['頭暈'], ['胸悶'], ['手腳沒力']]], ['p', '藥'], ['chips', [['吃了'], ['還沒', 1]]], ['p', '再量'], ['chips', [['135 以下'], ['135 到 159'], ['160 以上', 1]]]] },
+      { go: '全部點完' },
+      { cap: '建議', s: [['t', '現在該做的事'], ['z', 'r', '今天就帶她去看醫師。'], ['m', '依門檻卡：休息後還在 160 以上。'], ['p', '另外兩種結果：'], ['z', 'y', '先觀察，傍晚再量'], ['z', 'r', '現在打 119']] },
+      { go: '自動' },
+      { cap: '記下來', s: [['t', '11/24 紀錄'], ['p', '164 / 96，再量 162'], ['p', '孫子 07:41 打電話'], ['p', '處理：當天就醫'], ['m', '回診時醫師看得到。']] }
+    ] },
+    { id: 'D', title: '今天沒量', desc: '只給數字的做法在這一天什麼都不會傳。', steps: [
+      { cap: '通知', s: [['t', '通知'], ['z', 'y', '阿嬤到中午都還沒量血壓。鬧鐘叫過兩次。'], ['b', '打電話給阿嬤']] },
+      { go: '講完' },
+      { cap: '回報原因', s: [['t', '沒量的原因'], ['chips', [['忘記了'], ['人不舒服'], ['機器有問題'], ['電話沒接', 1]]]] },
+      { go: '點選' },
+      { cap: '建議', s: [['t', '現在該做的事'], ['z', 'r', '半小時後再打一次。還是沒接，請住附近的人過去看。'], ['b', '通知第二位家人']] }
+    ] },
+    { id: 'E', title: '回診前', desc: '把這段時間的數字和處理整理成一頁，帶去給醫師。', steps: [
+      { cap: '提醒', s: [['t', '通知'], ['p', '阿嬤明天 9:30 回診。'], ['b', '看這三個月的摘要']] },
+      { go: '點開' },
+      { cap: '一頁摘要', s: [['t', '8/25 到 11/24'], ['p', '量了 78 天，沒量 14 天'], ['p', '超過範圍 6 次'], ['p', '家人處理：觀察 4 次、就醫 2 次'], ['p', '漏藥 3 次'], ['m', '數字是示意。']] },
+      { go: '給醫師' },
+      { cap: '診間', s: [['t', '給醫師看'], ['p', '手機拿給醫師，或先印成一張紙。'], ['m', '醫師看完，可以順便改門檻卡。'], ['b', '列印']] }
+    ] }
+  ];
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var root = document.getElementById('lanes');
+  L.forEach(function (lane) {
+    var sec = el('section', 'lane'), head = el('div', 'lane-head'); head.appendChild(el('h2', null, lane.id + '　' + lane.title)); head.appendChild(el('p', 'sub', lane.desc)); sec.appendChild(head);
+    var flow = el('div', 'flow'), n = 0;
+    lane.steps.forEach(function (st) {
+      if (st.go) { flow.appendChild(el('div', 'arrow', st.go)); return; }
+      n++; var step = el('div', 'step'), cap = el('div', 'cap'); cap.appendChild(el('b', null, lane.id + n)); cap.appendChild(el('span', null, st.cap)); step.appendChild(cap);
+      var phone = el('div', 'phone'), screen = el('div', 'screen');
+      st.s.forEach(function (it) {
+        if (it[0] === 'z') screen.appendChild(el('div', 'z ' + it[1], it[2]));
+        else if (it[0] === 'chips') { var c = el('div', 'chips'); it[1].forEach(function (x) { c.appendChild(el('span', x[1] ? 'on' : null, x[0])); }); screen.appendChild(c); }
+        else if (it[0] === 'week') { var w = el('div', 'week'); it[1].forEach(function (x) { w.appendChild(el('i', x || null)); }); screen.appendChild(w); }
+        else screen.appendChild(el('div', it[0], it[1]));
+      });
+      phone.appendChild(screen); step.appendChild(phone); flow.appendChild(step);
+    });
+    sec.appendChild(flow); root.appendChild(sec);
+  });
+})();
+</script>

@@ -1,0 +1,152 @@
+<meta charset="utf-8">
+<title>Family App UI Flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&display=swap">
+<style>
+/* Layout: one connected flow read top to bottom. A vertical spine links the stages; the daily stage splits into three branches on a rail and merges back into the record stage. */
+:root {
+  --bg: #ECEDEA; --surface: #F6F7F4; --fg: #2B2E33; --muted: #4E545D; --line: #D3D6D9; --rail: #8A9099; --accent: #3F63A8;
+  --ok: #4F8F60; --warn: #9A6C0C; --bad: #B8483A; --ok-soft: #DDEBDF; --warn-soft: #F3E6C8; --bad-soft: #F2DDD9;
+  --phone: #DADCD7; --screen: #FFFFFF;
+  --font: "Inter Tight", "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1D1F22; --surface: #25282C; --fg: #E3E4E1; --muted: #A0A6AE; --line: #3B3F45; --rail: #6C727B; --accent: #8EA8DA;
+    --ok: #7FC090; --warn: #E0B552; --bad: #E3918A; --ok-soft: #24332A; --warn-soft: #3A321E; --bad-soft: #3A2826;
+    --phone: #17191B; --screen: #2E3237; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1D1F22; --surface: #25282C; --fg: #E3E4E1; --muted: #A0A6AE; --line: #3B3F45; --rail: #6C727B; --accent: #8EA8DA;
+  --ok: #7FC090; --warn: #E0B552; --bad: #E3918A; --ok-soft: #24332A; --warn-soft: #3A321E; --bad-soft: #3A2826;
+  --phone: #17191B; --screen: #2E3237; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 56px; display: grid; gap: 24px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 28px; font-weight: 700; line-height: 1.25; }
+.sub { color: var(--muted); font-size: 15px; max-width: 70ch; }
+.spine { display: grid; }
+.stage { display: grid; gap: 10px; }
+.tag { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.flow { display: flex; flex-wrap: wrap; gap: 12px 4px; align-items: flex-start; }
+.step { display: grid; gap: 6px; width: 172px; }
+.cap { font-size: 13px; color: var(--muted); display: flex; gap: 6px; align-items: baseline; }
+.cap b { color: var(--fg); font-variant-numeric: tabular-nums; }
+.phone { background: var(--phone); border-radius: 16px; padding: 8px 7px 10px; }
+.screen { background: var(--screen); border-radius: 10px; padding: 9px; min-height: 212px; display: grid; gap: 6px; align-content: start; font-size: 12.5px; line-height: 1.4; }
+.screen .t { font-weight: 700; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.screen .n { font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.screen .b { border: 1px solid var(--accent); color: var(--accent); border-radius: 6px; padding: 3px 8px; text-align: center; font-weight: 700; }
+.screen .z { border-radius: 6px; padding: 5px 7px; }
+.z.g { background: var(--ok-soft); } .z.y { background: var(--warn-soft); } .z.r { background: var(--bad-soft); }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chips span { border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; font-size: 11.5px; }
+.chips span.on { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.week { display: flex; gap: 5px; }
+.week i { width: 13px; height: 13px; border-radius: 50%; background: var(--line); }
+.week i.g { background: var(--ok); } .week i.y { background: var(--warn); }
+.m { color: var(--muted); font-size: 11.5px; }
+.arrow { align-self: center; display: grid; justify-items: center; gap: 2px; width: 50px; color: var(--muted); font-size: 11.5px; text-align: center; padding-top: 24px; line-height: 1.25; }
+.arrow::before { content: "→"; font-size: 22px; line-height: 1; color: var(--fg); }
+
+/* spine connectors */
+.link { display: flex; align-items: center; gap: 12px; margin-left: 84px; padding-block: 4px; }
+.link::before { content: ""; width: 2px; height: 44px; background: var(--rail); }
+.link span { font-size: 14px; font-weight: 700; }
+.link span::before { content: "↓ "; }
+.node { margin-left: 34px; max-width: 520px; background: var(--surface); border: 2px solid var(--rail); border-radius: 10px; padding: 10px 14px; display: grid; gap: 2px; }
+.node b { font-size: 15px; }
+.node span { font-size: 14px; color: var(--muted); }
+.split { margin-left: 84px; border-left: 2px solid var(--rail); display: grid; gap: 22px; padding-block: 22px 6px; }
+.branch { position: relative; padding-left: 30px; display: grid; gap: 8px; }
+.branch::before { content: ""; position: absolute; left: 0; top: 11px; width: 22px; height: 2px; background: var(--rail); }
+.cond { justify-self: start; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 1px 12px; }
+.cond.g { background: var(--ok-soft); } .cond.y { background: var(--warn-soft); } .cond.r { background: var(--bad-soft); }
+.end { align-self: center; padding-top: 24px; font-size: 12px; color: var(--muted); width: 70px; line-height: 1.25; }
+.end::before { content: "→"; display: block; font-size: 22px; line-height: 1; color: var(--fg); }
+.loop { margin-left: 84px; display: flex; gap: 12px; align-items: flex-start; padding-top: 4px; }
+.loop::before { content: ""; width: 2px; height: 30px; background: var(--rail); flex: none; }
+.loop p { font-size: 14px; font-weight: 700; padding-top: 10px; }
+.loop p::before { content: "↺ "; }
+@media (max-width: 640px) {
+  .wrap { padding-inline: 16px; padding-block: 20px 40px; }
+  h1 { font-size: 23px; }
+  .link, .split, .loop { margin-left: 16px; }
+  .node { margin-left: 0; }
+  .branch { padding-left: 20px; } .branch::before { width: 14px; }
+  .step { width: calc(50% - 34px); min-width: 140px; }
+  .arrow { width: 34px; }
+}
+</style>
+
+<div class="wrap">
+  <div style="display:grid;gap:6px">
+    <h1>Family App UI Flow</h1>
+    <p class="sub">What a family member who lives apart sees, from first setup to the clinic visit, as one connected flow. Screen IDs are for pointing at screens in discussion. Sample content, not medical advice.</p>
+  </div>
+  <div class="spine" id="spine"></div>
+</div>
+
+<script>
+(function () {
+  var S = {
+    A1: ['Join', [['t', 'Join Grandma’s circle'], ['p', 'Enter the invite code, or scan the code on her device.'], ['b', 'Join']]],
+    A2: ['Threshold card', [['t', 'Grandma’s threshold card'], ['z', 'g', 'BP below 135 / 85'], ['z', 'y', '135 to 159'], ['z', 'r', '160 or above'], ['m', 'Set by her doctor on Nov 20. Family can view, not edit.']]],
+    A3: ['Alert order', [['t', 'Who gets alerted'], ['p', '1. Me (grandson)'], ['p', '2. Mom'], ['m', 'No response in 30 min, the next person is alerted.'], ['b', 'Done']]],
+    B1: ['Quiet notice', [['t', 'Notification'], ['z', 'g', 'Grandma measured her blood pressure today. In range.'], ['m', 'Silent. Nothing to do.']]],
+    C1: ['Alert', [['t', 'Notification'], ['z', 'r', 'Grandma’s BP today is 164 / 96, above the range her doctor set.'], ['p', 'Call her now and ask 3 things.'], ['b', 'Call Grandma']]],
+    C2: ['On the call', [['t', 'Ask her'], ['p', '1. Dizzy, chest tight, or weak limbs?'], ['p', '2. Took today’s pills?'], ['p', '3. Reading after 15 min rest?'], ['m', 'Questions stay on screen during the call.']]],
+    C3: ['Report', [['t', 'What she said'], ['p', 'Symptoms'], ['chips', [['None', 1], ['Dizzy'], ['Chest tight'], ['Weak limbs']]], ['p', 'Pills'], ['chips', [['Taken'], ['Not yet', 1]]], ['p', 'Re-check'], ['chips', [['Below 135'], ['135–159'], ['160+', 1]]]]],
+    C4: ['Advice', [['t', 'What to do now'], ['z', 'r', 'Take her to see the doctor today.'], ['m', 'Per threshold card: still 160+ after rest.'], ['p', 'Other outcomes:'], ['z', 'y', 'Watch; measure again this evening'], ['z', 'r', 'Call 119 now']]],
+    D1: ['Alert', [['t', 'Notification'], ['z', 'y', 'No blood pressure reading from Grandma by noon. The alarm rang twice.'], ['b', 'Call Grandma']]],
+    D2: ['Report reason', [['t', 'Why no reading'], ['chips', [['Forgot'], ['Feeling unwell'], ['Device problem'], ['No answer', 1]]]]],
+    D3: ['Advice', [['t', 'What to do now'], ['z', 'r', 'Call again in 30 min. Still no answer? Ask someone nearby to check on her.'], ['b', 'Alert next family member']]],
+    L1: ['Log entry', [['t', 'Nov 24'], ['p', '164 / 96, re-check 162'], ['p', 'Grandson called at 07:41'], ['p', 'Action: saw doctor same day'], ['m', 'Her doctor can see this at the next visit.']]],
+    L2: ['Home', [['t', 'Grandma this week'], ['week', ['g', 'g', 'y', 'g', 'g', '', '']], ['n', '126 / 78'], ['m', 'Today 07:32'], ['b', 'All records']]],
+    E1: ['Reminder', [['t', 'Notification'], ['p', 'Grandma’s clinic visit is tomorrow at 9:30.'], ['b', 'View 3-month summary']]],
+    E2: ['One-page summary', [['t', 'Aug 25 – Nov 24'], ['p', 'Measured 78 days, missed 14'], ['p', 'Out of range 6 times'], ['p', 'Family response: watched 4, saw doctor 2'], ['p', 'Missed pills 3 times'], ['m', 'Sample numbers.']]],
+    E3: ['In the clinic', [['t', 'Show the doctor'], ['p', 'Hand over the phone, or print one page.'], ['m', 'The doctor may update the threshold card.'], ['b', 'Print']]]
+  };
+  var FLOW = [
+    { row: 'Setup · once', steps: ['A1', 'Joined', 'A2', 'Next', 'A3'] },
+    { link: 'Every morning' },
+    { node: ['Daily check', 'A reading arrives from Grandma’s connected monitor, or none arrives by 12:00. The service compares it with the threshold card.'] },
+    { split: [
+      { cond: 'In range', z: 'g', steps: ['B1'], end: 'saved to log' },
+      { cond: 'Out of range', z: 'r', steps: ['C1', 'Tap call', 'C2', 'Call ends', 'C3', 'All answered', 'C4'], end: 'saved to log' },
+      { cond: 'No reading by noon', z: 'y', steps: ['D1', 'Call ends', 'D2', 'Pick one', 'D3'], end: 'saved to log' }
+    ] },
+    { link: 'All three paths are saved' },
+    { row: 'Record', steps: ['L1', 'Open app', 'L2'] },
+    { link: 'The day before a clinic visit' },
+    { row: 'Clinic visit · every 3 months', steps: ['E1', 'Tap', 'E2', 'At the clinic', 'E3'] },
+    { loop: 'The doctor updates the threshold card. Back to A2, and the daily check continues.' }
+  ];
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function screen(id) {
+    var d = S[id], step = el('div', 'step'), cap = el('div', 'cap'); cap.appendChild(el('b', null, id)); cap.appendChild(el('span', null, d[0])); step.appendChild(cap);
+    var phone = el('div', 'phone'), sc = el('div', 'screen');
+    d[1].forEach(function (it) {
+      if (it[0] === 'z') sc.appendChild(el('div', 'z ' + it[1], it[2]));
+      else if (it[0] === 'chips') { var c = el('div', 'chips'); it[1].forEach(function (x) { c.appendChild(el('span', x[1] ? 'on' : null, x[0])); }); sc.appendChild(c); }
+      else if (it[0] === 'week') { var w = el('div', 'week'); it[1].forEach(function (x) { w.appendChild(el('i', x || null)); }); sc.appendChild(w); }
+      else sc.appendChild(el('div', it[0], it[1]));
+    });
+    phone.appendChild(sc); step.appendChild(phone); return step;
+  }
+  function flow(steps, end) {
+    var f = el('div', 'flow'); steps.forEach(function (s) { f.appendChild(S[s] ? screen(s) : el('div', 'arrow', s)); }); if (end) f.appendChild(el('div', 'end', end)); return f;
+  }
+  var root = document.getElementById('spine');
+  FLOW.forEach(function (st) {
+    if (st.row) { var sec = el('section', 'stage'); sec.appendChild(el('div', 'tag', st.row)); sec.appendChild(flow(st.steps)); root.appendChild(sec); }
+    else if (st.link) { var l = el('div', 'link'); l.appendChild(el('span', null, st.link)); root.appendChild(l); }
+    else if (st.node) { var n = el('div', 'node'); n.appendChild(el('b', null, st.node[0])); n.appendChild(el('span', null, st.node[1])); root.appendChild(n); }
+    else if (st.split) { var sp = el('div', 'split'); st.split.forEach(function (b) { var br = el('div', 'branch'); br.appendChild(el('span', 'cond ' + b.z, b.cond)); br.appendChild(flow(b.steps, b.end)); sp.appendChild(br); }); root.appendChild(sp); }
+    else if (st.loop) { var lp = el('div', 'loop'); lp.appendChild(el('p', null, st.loop)); root.appendChild(lp); }
+  });
+})();
+</script>
