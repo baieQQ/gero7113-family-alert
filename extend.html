@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-Hant" data-title-en="Extension: Dudu makes calls for Grandma">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>延伸構想：嘟嘟替阿嬤打電話</title>
+<meta name="description" content="家人知道下一步之後，嘟嘟經阿嬤同意，替她打給診所、藥局，或幫她問其他事。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Iansui&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dudu.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div>
+      <h1 data-en="Extension: Dudu makes calls for Grandma">延伸構想：嘟嘟替阿嬤打電話</h1>
+      <p data-en="Family-side notification for smart home measurement · outside this project’s scope">智慧居家量測家人端通知・這一頁不在這次專題的範圍</p>
+    </div>
+    <nav class="links" aria-label="其他頁面" data-en-label="Other pages"><a href="./" data-en="Back to the project">回專題首頁</a><button type="button" class="lang" data-lang-toggle>English</button></nav>
+  </header>
+
+  <p class="lede" data-en="The project stops when the family knows the next step. This page shows one step further: with Grandma’s consent, Dudu makes the call for her. It is the kind of AI that acts on its own, like Meta’s Muse or Anthropic’s Claude Duet, for someone who does not use apps. Shops, prices and names here are made up.">專題做到家人知道下一步為止。這一頁示範再往前一步：經阿嬤同意，嘟嘟替她把電話打出去。像 Meta 的 Muse、Anthropic 的 Claude Duet 這類會主動做事的 AI，對象換成不用 App 的阿嬤。這裡的店家、價錢和人名都是虛構的。</p>
+
+  <section class="secth" id="main">
+    <h2 data-en="1. With her consent, call the clinic or pharmacy">一、經阿嬤同意，打給診所或藥局</h2>
+    <p class="aside" data-en="Pick a scenario and press Start. The other end of each call is played by an AI. For the pharmacy call, answer that the pills ran out.">選一個情境按「開始」。電話那一頭由 AI 扮演。要看打給藥局，在「藥沒吃」裡回答藥吃完了。</p>
+  </section>
+
+  <div id="stage-main" data-follow class="demo" style="display:grid;gap:22px">
+    <div class="bar">
+      <fieldset class="options">
+        <legend data-en="Scenario">情境</legend>
+        <label class="tick"><input type="radio" name="flow" value="high" checked><span class="box"></span><span class="word" data-en="High blood pressure">血壓偏高</span></label>
+        <label class="tick"><input type="radio" name="flow" value="pill"><span class="box"></span><span class="word" data-en="Pills not taken">藥沒吃</span></label>
+      </fieldset>
+      <button type="button" class="act start" data-en="Start">開始</button>
+      <button type="button" class="toggle sound" aria-pressed="true" data-en="Sound on">聲音開</button>
+      <span class="clock" aria-live="polite">--:--</span>
+    </div>
+
+    <div class="stage">
+      <section class="home" aria-label="阿嬤家" data-en-label="Grandma’s home">
+        <div class="colh"><h3 data-en="Grandma’s home">阿嬤家</h3></div>
+        <div id="robot" data-label="嘟嘟，一台小機器人"></div>
+        <p class="rstate" aria-live="polite"></p>
+        <dl class="devs">
+          <div><dt data-en="BP monitor">血壓計</dt><dd data-dev="bp">—</dd></div>
+          <div><dt data-en="Pill box">藥盒</dt><dd data-dev="pill">—</dd></div>
+          <div><dt data-en="Her phone">阿嬤的手機</dt><dd data-dev="phone">—</dd></div>
+        </dl>
+      </section>
+
+      <section aria-label="阿嬤和嘟嘟" data-en-label="Grandma and Dudu">
+        <div class="colh"><h3 data-en="Grandma and Dudu">阿嬤和嘟嘟</h3></div>
+        <div class="talk">
+          <div class="lines" aria-live="polite"><p class="line sys" data-en="Pick a scenario and press Start.">選一個情境，按「開始」。</p></div>
+          <div class="answer" hidden>
+            <div class="picks chips"></div>
+            <div class="row freeform">
+              <input class="say" type="text" autocomplete="off" placeholder="阿嬤說…" aria-label="阿嬤說的話" data-en-label="What Grandma says">
+              <button type="button" class="mic" aria-pressed="false" data-en="Speak">用講的</button>
+              <button type="button" class="act send" data-en="Send">送出</button>
+            </div>
+            <div class="btns"></div>
+            <p class="hint"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="callcol" aria-label="電話那一頭" data-en-label="The other end of the line">
+        <div class="colh"><h3 data-en="The other end of the line">電話那一頭</h3></div>
+        <div class="callee">
+          <div class="chead"><b class="cname" data-en="No call">沒有通話</b><span class="num cnum"></span><span class="cstate" data-en="Idle">待機</span></div>
+          <div class="clines" aria-live="polite"></div>
+          <div class="cbtns"></div>
+        </div>
+        <p class="csrc"></p>
+      </section>
+    </div>
+
+    <div class="below">
+      <section aria-label="嘟嘟怎麼判斷" data-en-label="How Dudu decides">
+        <div class="colh"><h3 data-en="How Dudu decides">嘟嘟怎麼判斷</h3><p class="aside" data-en="The model understands words and plays the other end of calls. Who gets told comes from the doctor’s threshold card.">模型只負責聽懂和扮演電話那一頭；要通知誰，照醫師的門檻卡決定。</p></div>
+        <ol class="steps" data-empty="還沒開始。" data-en-empty="Not started."></ol>
+      </section>
+      <section aria-label="結果" data-en-label="Outcome">
+        <div class="colh"><h3 data-en="Outcome">結果</h3></div>
+        <div class="result"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="secth" id="ext">
+    <h2 data-en="2. Grandma can ask Dudu for other things">二、阿嬤也可以交代嘟嘟別的事</h2>
+    <p class="aside" data-en="Press Start and tell Dudu what you need.">按「開始」，跟嘟嘟說要幫什麼忙。</p>
+  </section>
+
+  <div id="stage-ext" class="demo" style="display:grid;gap:22px">
+    <div class="bar">
+      <button type="button" class="act start" data-en="Start">開始</button>
+      <button type="button" class="toggle sound" aria-pressed="true" data-en="Sound on">聲音開</button>
+    </div>
+    <div class="stage two">
+      <section aria-label="阿嬤和嘟嘟" data-en-label="Grandma and Dudu">
+        <div class="colh"><h3 data-en="Grandma and Dudu">阿嬤和嘟嘟</h3></div>
+        <div class="talk">
+          <div class="lines" aria-live="polite"><p class="line sys" data-en="Press Start.">按「開始」。</p></div>
+          <div class="answer" hidden>
+            <div class="picks chips"></div>
+            <div class="row freeform">
+              <input class="say" type="text" autocomplete="off" placeholder="阿嬤說…" aria-label="阿嬤說的話" data-en-label="What Grandma says">
+              <button type="button" class="mic" aria-pressed="false" data-en="Speak">用講的</button>
+              <button type="button" class="act send" data-en="Send">送出</button>
+            </div>
+            <div class="btns"></div>
+            <p class="hint"></p>
+          </div>
+        </div>
+      </section>
+      <section class="callcol" aria-label="電話那一頭" data-en-label="The other end of the line">
+        <div class="colh"><h3 data-en="The other end of the line">電話那一頭</h3></div>
+        <div class="callee">
+          <div class="chead"><b class="cname" data-en="No call">沒有通話</b><span class="num cnum"></span><span class="cstate" data-en="Idle">待機</span></div>
+          <div class="clines" aria-live="polite"></div>
+          <div class="cbtns"></div>
+        </div>
+        <p class="csrc"></p>
+      </section>
+    </div>
+    <div class="below">
+      <section aria-label="嘟嘟做了什麼" data-en-label="What Dudu did">
+        <div class="colh"><h3 data-en="What Dudu did">嘟嘟做了什麼</h3></div>
+        <ol class="steps" data-empty="還沒開始。" data-en-empty="Not started."></ol>
+      </section>
+      <section aria-label="帶回來的" data-en-label="What it brought back">
+        <div class="colh"><h3 data-en="What it brought back">帶回來的</h3></div>
+        <div class="result"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="secth">
+    <h3 data-en="Other things Dudu could take on">嘟嘟以後還能做的事</h3>
+  </section>
+  <div class="more">
+    <div><b data-en="Book a ride">叫車</b><p data-en="Book accessible transport or a taxi for a clinic visit.">預約復康巴士或計程車去看診。</p></div>
+    <div><b data-en="Ask the clinic">問診所</b><p data-en="Opening hours, what to bring, whether a doctor is in today.">門診時間、要帶什麼、醫師今天有沒有看診。</p></div>
+    <div><b data-en="Order essentials">訂日常用品</b><p data-en="Order a lunch box or a gas cylinder, with her yes.">經阿嬤同意訂便當、叫瓦斯。</p></div>
+    <div><b data-en="Read letters aloud">讀信給她聽</b><p data-en="She shows a bill or notice to the camera; Dudu explains it in plain words.">帳單、公文拿給鏡頭看，嘟嘟用白話講給她聽。</p></div>
+    <div><b data-en="Pass messages">幫忙傳話</b><p data-en="Leave a message for a grandchild and read replies back to her.">幫她留話給孫子，再把回覆唸給她聽。</p></div>
+    <div><b data-en="Find local activities">問社區活動</b><p data-en="Ask the community care centre what is on this week.">問社區關懷據點這週有什麼活動。</p></div>
+  </div>
+
+  <section class="secth">
+    <h2 data-en="3. Rules for an AI that makes calls">三、會替人打電話之後的規矩</h2>
+  </section>
+  <div class="rules">
+    <div><h3 data-en="Does on its own">自己做</h3><ul><li data-en="Reminds her to take pills or measure">提醒吃藥、量血壓</li><li data-en="Calls to ask why something was not done">打電話問沒做的原因</li><li data-en="Calls to ask for information and compare">打電話問資訊、比價</li><li data-en="Keeps a record for the doctor">記下來給醫師看</li></ul></div>
+    <div><h3 data-en="Asks Grandma first">先問阿嬤才做</h3><ul><li data-en="Booking a clinic visit">掛號、預約</li><li data-en="Ordering or anything that costs money">下訂、任何要花錢的事</li><li data-en="Anyone coming to her house">有人要到家裡</li></ul></div>
+    <div><h3 data-en="Always tells the family">一定告訴家人</h3><ul><li data-en="Pills ran out, or she does not want them">藥吃完了、不想吃藥</li><li data-en="Two missed calls">打兩次都沒接</li><li data-en="She feels unwell, or the card says see a doctor today">身體不舒服、門檻卡說今天要看醫生</li><li data-en="Any suspicious call about money">跟錢有關的可疑電話</li></ul></div>
+    <div><h3 class="no" data-en="Never does">不做</h3><ul><li data-en="Give medical advice or change doses">給醫療建議、改藥量</li><li data-en="Push her to take pills she does not want">勸她吃不想吃的藥</li><li data-en="Send money for her">替她匯款、付錢</li><li data-en="Pretend to be human; every call opens with “I am an AI assistant”">假裝是真人：每通電話開頭都說「我是 AI 助理」</li><li data-en="Keep calling: at most two tries, then a person takes over">一直打：最多兩次，之後換真人接手</li></ul></div>
+  </div>
+
+  <footer class="foot">
+    <p class="aside" data-en="Shops, prices and names are made up; long-term care figures follow Taiwan’s published Long-Term Care 2.0 rules and the care management centre has the final word. Nothing here is medical advice.">店家、價錢、人名是虛構的；長照補助數字取自長照 2.0 公開說明，實際以照管中心為準。這一頁的內容都不是醫療建議。</p>
+    <p class="aside" data-en="AI use: the code of this site was written with Claude. The voice and phone simulations use the browser’s speech features and, when a key is set, Claude Haiku.">AI 使用聲明：本網站程式由 Claude 協助撰寫；語音和電話模擬使用瀏覽器內建的語音功能，有設定金鑰時使用 Claude Haiku。</p>
+  </footer>
+</div>
+
+<script src="i18n.js"></script>
+<script src="rules.js"></script>
+<script src="agent-flows.js"></script>
+<script src="errands.js"></script>
+<script src="dudu.js"></script>
+<script type="module" src="robot3d.js"></script>
+</body>
+</html>

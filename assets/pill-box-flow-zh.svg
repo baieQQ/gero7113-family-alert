@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1400" viewBox="0 0 1200 1400" font-family='"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif'>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+<rect width="1200" height="1400" fill="#fff"/>
+<text x="40" y="42.0" font-size="28" font-weight="700" text-anchor="start" dominant-baseline="middle" fill="#111">智慧藥盒：怎麼做、怎麼判斷</text>
+<text x="40" y="76.0" font-size="14.5" font-weight="400" text-anchor="start" dominant-baseline="middle" fill="#444">智慧居家量測家人端通知　許惠淳、曾哲瀚</text>
+<line x1="40" y1="96" x2="1160" y2="96" stroke="#111" stroke-width="2"/>
+<text x="40" y="128.0" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="middle" fill="#111">一、藥盒怎麼做</text>
+<rect x="40" y="150" width="208" height="96" rx="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="144.0" y="174.0" font-size="17" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#111">每一格的蓋子感應器</text>
+<text x="144.0" y="204.2" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#333">磁簧開關＋小磁鐵</text>
+<text x="144.0" y="223.8" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#333">知道是哪一格被打開</text>
+<path d="M248,198.0 L266,198.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="268" y="150" width="208" height="96" rx="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="372.0" y="174.0" font-size="17" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#111">控制板</text>
+<text x="372.0" y="204.2" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#333">ESP32，內建 Wi-Fi</text>
+<text x="372.0" y="223.8" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#333">自己上網回報，不靠手機</text>
+<path d="M476,198.0 L494,198.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="496" y="150" width="208" height="96" rx="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="600.0" y="174.0" font-size="17" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#111">後端</text>
+<text x="600.0" y="204.2" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#333">Vercel</text>
+<text x="600.0" y="223.8" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#333">照規則決定要做什麼</text>
+<path d="M704,198.0 L722,198.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="724" y="150" width="208" height="96" rx="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="828.0" y="174.0" font-size="17" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#111">資料庫</text>
+<text x="828.0" y="204.2" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#333">Supabase</text>
+<text x="828.0" y="223.8" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#333">記錄每天有沒有打開</text>
+<path d="M932,198.0 L950,198.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="952" y="150" width="208" height="96" rx="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="1056.0" y="174.0" font-size="17" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#111">AI</text>
+<text x="1056.0" y="204.2" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#333">Claude</text>
+<text x="1056.0" y="223.8" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#333">聽懂長輩的話、回一句話</text>
+<path d="M372.0,246 L372.0,272" fill="none" stroke="#111" stroke-width="1.6"/>
+<rect x="282" y="272" width="180" height="58" rx="4" fill="#fff" stroke="#111" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="372.0" y="291.2" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">每一格一顆燈、小喇叭</text>
+<text x="372.0" y="310.8" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">時間到亮那一格</text>
+<path d="M1056.0,246 L1056.0,272" fill="none" stroke="#111" stroke-width="1.6"/>
+<rect x="966" y="272" width="180" height="58" rx="4" fill="#fff" stroke="#111" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="1056.0" y="291.2" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">電話服務</text>
+<text x="1056.0" y="310.8" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">打給長輩或家屬</text>
+<line x1="40" y1="362" x2="1160" y2="362" stroke="#bbb" stroke-width="1"/>
+<text x="40" y="392.0" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="middle" fill="#111">二、偵測到沒吃藥之後</text>
+<rect x="450" y="420" width="300" height="46" rx="23" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="600.0" y="443.0" font-size="17" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#111">08:00　吃藥時間到</text>
+<path d="M600,466 L600,492" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="430" y="494" width="340" height="64" rx="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="600.0" y="514.1" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">早上那一格亮燈、語音提醒</text>
+<text x="600.0" y="537.9" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">「阿嬤，該吃藥囉」</text>
+<path d="M600,558 L600,582" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a)"/>
+<polygon points="600,584 765,636 600,688 435,636" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="600" y="624.1" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">08:30 前</text>
+<text x="600" y="647.9" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">蓋子有打開嗎？</text>
+<path d="M765,636 L898,636" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="822.75" y="625" width="26.5" height="22" fill="#fff"/>
+<text x="836" y="636.0" font-size="14.5" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#111">有</text>
+<rect x="900" y="604" width="250" height="64" rx="23" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="1025.0" y="624.1" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">記錄「已吃」</text>
+<text x="1025.0" y="647.9" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">不通知任何人</text>
+<path d="M600,688 L600,722" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="610" y="704.0" font-size="14.5" font-weight="700" text-anchor="start" dominant-baseline="middle" fill="#111">沒有</text>
+<rect x="430" y="724" width="340" height="48" rx="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="600.0" y="748.0" font-size="17" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#111">08:30　AI 打電話給長輩</text>
+<path d="M600,772 L600,796" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a)"/>
+<polygon points="600,796 750,840 600,884 450,840" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="600" y="840.0" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">長輩接了嗎？</text>
+<path d="M450,840 L322,840" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="365.5" y="829" width="41.0" height="22" fill="#fff"/>
+<text x="386" y="840.0" font-size="14.5" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#111">沒接</text>
+<rect x="70" y="814" width="250" height="52" rx="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="195.0" y="840.0" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">09:00　再打一次</text>
+<path d="M195,866 L195,890" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a)"/>
+<polygon points="195,890 310,930 195,970 80,930" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="195" y="930.0" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">接了嗎？</text>
+<path d="M195,970 L195,1000" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="205" y="984.0" font-size="14.5" font-weight="700" text-anchor="start" dominant-baseline="middle" fill="#111">沒接</text>
+<rect x="40" y="1002" width="310" height="92" rx="4" fill="#fff" stroke="#B3261E" stroke-width="2"/>
+<text x="195.0" y="1027.7" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">AI 依序打給家屬名單</text>
+<text x="195.0" y="1048.0" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">「打了兩次都沒接，</text>
+<text x="195.0" y="1068.3" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">請聯絡阿嬤或請鄰居去看」</text>
+<path d="M600,884 L600,908" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="610" y="896.0" font-size="14.5" font-weight="700" text-anchor="start" dominant-baseline="middle" fill="#111">接了</text>
+<rect x="385" y="910" width="430" height="70" rx="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="600.0" y="933.1" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">AI 問長輩</text>
+<text x="600.0" y="956.9" font-size="17" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">「藥盒還沒打開，是怎麼了嗎？」</text>
+<path d="M310,930 L383,930" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="325.5" y="919" width="41.0" height="22" fill="#fff"/>
+<text x="346" y="930.0" font-size="14.5" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#111">接了</text>
+<path d="M600,980 L600,1124" fill="none" stroke="#111" stroke-width="1.6"/>
+<path d="M148.0,1124 L1052.0,1124" fill="none" stroke="#111" stroke-width="1.6"/>
+<text x="608" y="1110.0" font-size="14.5" font-weight="400" text-anchor="start" dominant-baseline="middle" fill="#444">長輩說</text>
+<path d="M148.0,1124 L148.0,1146" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="40" y="1148" width="216" height="150" rx="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<line x1="40" y1="1202" x2="256" y2="1202" stroke="#111" stroke-width="1"/>
+<text x="148.0" y="1175.0" font-size="15.0" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#111">「忘記了」</text>
+<text x="148.0" y="1239.8" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">提醒她現在吃</text>
+<text x="148.0" y="1260.1" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">只記錄，不通知家屬</text>
+<path d="M374.0,1124 L374.0,1146" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="266" y="1148" width="216" height="150" rx="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<line x1="266" y1="1202" x2="482" y2="1202" stroke="#111" stroke-width="1"/>
+<text x="374.0" y="1175.0" font-size="15.0" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#111">「藥吃完了」</text>
+<text x="374.0" y="1239.8" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">通知家屬幫忙領藥</text>
+<text x="374.0" y="1260.1" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">（慢性病連續處方箋）</text>
+<path d="M600.0,1124 L600.0,1146" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="492" y="1148" width="216" height="150" rx="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<line x1="492" y1="1202" x2="708" y2="1202" stroke="#111" stroke-width="1"/>
+<text x="600.0" y="1165.6" font-size="15.0" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#111">「吃了不舒服，</text>
+<text x="600.0" y="1184.4" font-size="15.0" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#111">不想吃」</text>
+<text x="600.0" y="1229.7" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">不勸她吃</text>
+<text x="600.0" y="1250.0" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">記在回診紀錄給醫師</text>
+<text x="600.0" y="1270.3" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">也告訴家屬</text>
+<path d="M826.0,1124 L826.0,1146" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="718" y="1148" width="216" height="150" rx="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<line x1="718" y1="1202" x2="934" y2="1202" stroke="#111" stroke-width="1"/>
+<text x="826.0" y="1175.0" font-size="15.0" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#111">「已經吃了」</text>
+<text x="826.0" y="1239.8" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">記錄下來</text>
+<text x="826.0" y="1260.1" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">回診時請醫師確認</text>
+<path d="M1052.0,1124 L1052.0,1146" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="944" y="1148" width="216" height="150" rx="4" fill="#fff" stroke="#B3261E" stroke-width="2.2"/>
+<line x1="944" y1="1202" x2="1160" y2="1202" stroke="#B3261E" stroke-width="1"/>
+<text x="1052.0" y="1165.6" font-size="15.0" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#B3261E">講到胸痛、喘不過氣、</text>
+<text x="1052.0" y="1184.4" font-size="15.0" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#B3261E">講話不清楚</text>
+<text x="1052.0" y="1250.0" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="middle" fill="#111">立刻通知醫院和家屬</text>
+<text x="40" y="1330.0" font-size="14.5" font-weight="400" text-anchor="start" dominant-baseline="middle" fill="#333">・電話最多兩通。兩次沒接就交給家屬，不會一直打。蓋子打開只代表拿了藥，所以回診時仍請醫師確認。</text>
+<text x="40" y="1354.0" font-size="14.5" font-weight="400" text-anchor="start" dominant-baseline="middle" fill="#333">・AI 只負責聽懂長輩的話、回一句話。要通知誰由規則決定，不讓 AI 自己判斷。</text>
+<text x="40" y="1378.0" font-size="14.5" font-weight="400" text-anchor="start" dominant-baseline="middle" fill="#333">・每一次的結果都存進資料庫，回診時給醫師看。</text>
+</svg>

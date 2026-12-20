@@ -1,0 +1,120 @@
+/* 首頁和延伸頁共用：嘟嘟的展示區 */
+.lede { font-size: 19px; line-height: 1.75; max-width: 40em; }
+.pains { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1.5px solid var(--ink); background: var(--sheet); }
+.pains > div { padding: 12px 16px; display: grid; gap: 4px; align-content: start; }
+.pains > div + div { border-left: 1px solid var(--rule); }
+.pains b { color: var(--ink); }
+.pains p { font-size: 15.5px; color: var(--soft); line-height: 1.6; }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.clock { font-family: var(--hand); color: var(--pen); font-size: 30px; line-height: 1; min-width: 3.2em; }
+.toggle { background: none; border: 1.5px solid var(--ink); color: var(--ink); padding: 2px 12px; min-height: 40px; font-weight: 700; }
+.toggle[aria-pressed="false"] { color: var(--soft); border-color: var(--rule); }
+.secth { display: grid; gap: 4px; }
+
+.stage { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr) minmax(0, 0.9fr); gap: 24px; align-items: start; }
+.stage.two { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr); }
+.colh { display: grid; gap: 2px; margin-bottom: 10px; }
+
+/* 嘟嘟 */
+.home { display: grid; gap: 10px; }
+#robot { position: relative; height: 340px; border: 1.5px solid var(--rule); border-radius: 18px; background: radial-gradient(ellipse at 50% 35%, #FFFFFF 0%, var(--sheet) 55%, #E9EEF4 100%); overflow: hidden; cursor: pointer; }
+#robot canvas { display: block; }
+#robot.no-3d::after { content: "（這台電腦的瀏覽器不支援 3D）"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--soft); }
+.rstate { font-family: var(--hand); color: var(--pen); font-size: 19px; min-height: 1.6em; }
+.devs { border: 1.5px solid var(--ink); background: var(--sheet); }
+.devs div { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); border-bottom: 1px solid var(--rule); }
+.devs div:last-child { border-bottom: 0; }
+.devs dt { padding: 6px 0 6px 12px; color: var(--ink); font-weight: 700; font-size: 15.5px; }
+.devs dd { padding: 6px 12px 6px 0; font-family: var(--hand); color: var(--pen); font-size: 18px; line-height: 1.45; }
+.devs dd.hot { color: var(--stamp); }
+
+/* 阿嬤和嘟嘟的對話 */
+.talk, .callee { border: 1.5px solid var(--ink); border-radius: 22px; background: var(--sheet); padding: 12px 12px 14px; display: grid; gap: 10px; }
+.lines, .clines { display: grid; gap: 10px; align-content: start; overflow-y: auto; padding: 2px 4px; }
+.lines { min-height: 340px; max-height: 470px; }
+.clines { min-height: 250px; max-height: 400px; }
+.line { display: grid; gap: 1px; max-width: 90%; }
+.line .who { font-size: 13px; color: var(--soft); }
+.line .said { border: 1px solid var(--rule); background: #fff; padding: 7px 11px; }
+.line.elder, .line.callee { justify-self: end; text-align: right; }
+.line.elder .said { font-family: var(--hand); color: var(--pen); font-size: 20px; line-height: 1.45; border-color: var(--pen); }
+.line.callee .said { border-color: var(--soft); background: #F7F8FA; }
+.line.agent .said { border-color: var(--ink); }
+.line.sys { justify-self: center; max-width: 100%; text-align: center; color: var(--soft); font-size: 14.5px; }
+.answer { border-top: 1px solid var(--rule); padding-top: 10px; display: grid; gap: 8px; }
+.answer[hidden], .cbtns:empty { display: none; }
+.row { display: flex; gap: 8px; align-items: center; }
+.row input { flex: 1; min-width: 0; font: inherit; font-family: var(--hand); font-size: 19px; color: var(--pen); border: 1.5px solid var(--ink); background: #fff; padding: 6px 10px; min-height: 44px; }
+.mic { background: #fff; border: 1.5px solid var(--ink); color: var(--ink); min-height: 44px; padding: 0 14px; font-weight: 700; white-space: nowrap; }
+.mic[aria-pressed="true"] { background: var(--stamp); border-color: var(--stamp); color: #fff; }
+.btns, .cbtns { display: flex; flex-wrap: wrap; gap: 8px; }
+.act.alt { background: #fff; color: var(--ink); border: 1.5px solid var(--ink); }
+.hint { font-size: 14px; color: var(--soft); }
+
+/* 電話那一頭 */
+.chead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; border-bottom: 1px solid var(--rule); padding: 2px 4px 8px; align-items: baseline; }
+.chead b { color: var(--ink); font-size: 18px; }
+.chead .num { grid-column: 1; font-size: 13.5px; color: var(--soft); }
+.chead .cstate { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 14px; font-weight: 700; border: 1.5px solid var(--rule); color: var(--soft); padding: 0 8px; }
+.callee.ring .cstate { color: var(--stamp); border-color: var(--stamp); }
+.callee.ring .cstate::after { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--stamp); margin-left: 6px; animation: blink 1s steps(2) infinite; }
+.callee.talking .cstate { color: var(--go); border-color: var(--go); }
+@keyframes blink { 50% { opacity: 0; } }
+.csrc { font-size: 13.5px; color: var(--soft); }
+
+/* 判斷和結果 */
+.below { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: start; }
+.steps { list-style: none; padding: 0 0 0 12px; margin: 0; display: grid; gap: 6px; border-left: 2px solid var(--rule); font-size: 15.5px; }
+.steps:empty::before { content: attr(data-empty); color: var(--soft); }
+.steps li { line-height: 1.55; }
+.steps .t { font-family: var(--hand); color: var(--pen); margin-right: 6px; }
+.steps .src { font-size: 13px; color: var(--soft); border: 1px solid var(--rule); padding: 0 5px; margin-left: 4px; white-space: nowrap; }
+.result { display: grid; gap: 12px; }
+.to { display: flex; flex-wrap: wrap; gap: 6px; }
+.to span { border: 1.5px solid var(--ink); padding: 0 8px; font-size: 14.5px; font-weight: 700; color: var(--ink); }
+.to span.hospital { border-color: var(--stamp); color: var(--stamp); }
+.msg h3 { font-size: 15px; }
+.saved { font-size: 14px; color: var(--soft); }
+
+/* 比較和規矩 */
+.vs th:first-child { width: 7em; }
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border: 1.5px solid var(--ink); background: var(--sheet); }
+.rules > div { padding: 12px 16px; display: grid; gap: 4px; align-content: start; border-bottom: 1px solid var(--rule); }
+.rules > div:nth-child(odd) { border-right: 1px solid var(--rule); }
+.rules h3.no { color: var(--stamp); }
+.rules ul { padding-left: 1.2em; }
+.more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.more div { border: 1px solid var(--rule); background: var(--sheet); padding: 10px 12px; display: grid; gap: 2px; }
+.more b { color: var(--ink); }
+.more p { font-size: 15px; color: var(--soft); line-height: 1.55; }
+.hw { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.hw img { width: 100%; height: auto; border: 1px solid var(--rule); background: #fff; }
+.hw ol { padding-left: 1.4em; display: grid; gap: 4px; }
+.foot { border-top: 1px solid var(--rule); padding-top: 14px; display: grid; gap: 4px; }
+
+@media (max-width: 1060px) {
+  .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .stage .callcol { grid-column: 1 / -1; }
+  .hw { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .stage, .stage.two, .below, .rules, .pains { grid-template-columns: minmax(0, 1fr); }
+  .pains > div + div { border-left: 0; border-top: 1px solid var(--rule); }
+  .rules > div:nth-child(odd) { border-right: 0; }
+  .more { grid-template-columns: minmax(0, 1fr); }
+  #robot { height: 260px; }
+  .lines { min-height: 220px; }
+}
+.kicker { font-size: 13.5px; color: var(--soft); letter-spacing: .08em; }
+.pains .n { font-family: var(--hand); color: var(--pen); font-size: 26px; line-height: 1; }
+.rules.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rules.three > div { border-bottom: 0; border-right: 1px solid var(--rule); }
+.rules.three > div:last-child { border-right: 0; }
+.refs { padding-left: 1.4em; display: grid; gap: 6px; font-size: 15.5px; line-height: 1.6; }
+.refs a { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .rules.three { grid-template-columns: minmax(0, 1fr); }
+  .rules.three > div { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .rules.three > div:last-child { border-bottom: 0; }
+}

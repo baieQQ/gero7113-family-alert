@@ -21,7 +21,7 @@
       <h1 data-en="Test results and records">測試結果與紀錄</h1>
       <p data-en="Every number on this page is read from the database.">這一頁的每個數字都是從資料庫讀出來的。</p>
     </div>
-    <nav class="links" aria-label="其他頁面" data-en-label="Other pages"><a href="./" data-en="Family alert">家人端通知</a><a href="flow.html" data-flow-link data-en="UI flow">畫面流程</a><a href="box.html" data-en="Device concept">盒子外型</a><button type="button" class="lang" data-lang-toggle>English</button></nav>
+    <nav class="links" aria-label="其他頁面" data-en-label="Other pages"><a href="./" data-en="Home">首頁</a><a href="family.html" data-en="Family alert">家人端通知</a><a href="flow.html" data-flow-link data-en="UI flow">畫面流程</a><a href="agent.html" data-en="Talking plug-in">會說話的插件</a><a href="box.html" data-en="Device concept">盒子外型</a><button type="button" class="lang" data-lang-toggle>English</button></nav>
   </header>
 
   <div class="two">
@@ -43,10 +43,17 @@
     <p class="aside" id="r-note">讀取中…</p>
     <div class="scroll"><table class="ledger" id="t-reports"></table></div>
   </section>
+
+  <section class="block">
+    <h2 data-en="Dudu’s conversation records">嘟嘟的對話紀錄</h2>
+    <p class="aside" id="g-note">讀取中…</p>
+    <div class="scroll"><table class="ledger" id="t-agent"></table></div>
+  </section>
 </div>
 
 <script src="i18n.js"></script>
 <script src="rules.js"></script>
+<script src="agent-flows.js"></script>
 <script>
 (function () {
   'use strict';
@@ -93,8 +100,21 @@
         t.appendChild(row([[day(r.created_at) + ' ' + clock(r.created_at)], [P(sc.name)], [value(r.readings), 'w'], [said, 'w'], [I18N.lang === 'en' && adv ? adv.t.en : r.advice]]));
       });
     }
+    d = data.agent; t = clear('t-agent');
+    if (d === false) $('g-note').textContent = T('讀不到資料。', 'Could not load the data.');
+    else if (d && !d.events.length) $('g-note').textContent = T('還沒有紀錄。到首頁走一個情境，這裡就會多一列。', 'No records yet. Run a scenario on the home page and a row will appear here.');
+    else if (d) {
+      $('g-note').textContent = T('最近 ' + d.events.length + ' 筆。每一筆是嘟嘟跟阿嬤的一次對話，後端照門檻卡決定通知誰。', 'Latest ' + d.events.length + '. Each row is one conversation between Dudu and Grandma. The backend decided who to tell using the threshold card.');
+      t.appendChild(row([[T('時間', 'Time')], [T('情境', 'Scenario')], [T('通知誰', 'Who was told')], [T('紀錄', 'Record')], [T('模型聽懂幾句', 'Lines read by the model'), 'c']], true));
+      d.events.forEach(function (r) {
+        var who = r.notified.filter(function (w) { return w !== 'log'; }).map(function (w) { return P(AgentFlows.WHO[w]); }).join(T('、', ', ')) || T('不通知', 'No one');
+        var tr = row([[day(r.created_at) + ' ' + clock(r.created_at)], [P(AgentFlows.FLOWS[r.flow].name) + (r.red_flag ? T('（緊急）', ' (urgent)') : '')]]);
+        var td = el('td'); td.appendChild(el('span', 'dot ' + r.zone)); td.appendChild(document.createTextNode(who)); tr.appendChild(td);
+        tr.appendChild(el('td', null, r.record)); tr.appendChild(el('td', 'w c', r.model_turns + ' / ' + r.turns)); t.appendChild(tr);
+      });
+    }
   }
-  ['responses', 'readings', 'reports'].forEach(function (k) {
+  ['responses', 'readings', 'reports', 'agent'].forEach(function (k) {
     get('/api/' + k).then(function (d) { data[k] = d; draw(); }).catch(function () { data[k] = false; draw(); });
   });
   I18N.onChange(draw);

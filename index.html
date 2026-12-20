@@ -1,226 +1,172 @@
 <!doctype html>
-<html lang="zh-Hant" data-title-en="Family alert prototype">
+<html lang="zh-Hant" data-title-en="Family-side notification for smart home measurement">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>家人端通知原型</title>
-<meta name="description" content="長輩在家量到的數字傳給家人時，只給數字和數字加下一步，兩種通知的對照。">
+<title>智慧居家量測家人端通知</title>
+<meta name="description" content="長輩在家量到的數字沒有人接手。裝置自己回報，嘟嘟問阿嬤一兩句，家人收到的是下一步。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Iansui&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap">
 <link rel="stylesheet" href="style.css">
-<style>
-.compare { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px; align-items: start; }
-.col { display: grid; gap: 10px; min-width: 0; align-content: start; }
-.col-head { display: grid; gap: 2px; min-height: 5.4em; align-content: start; }
-.letter { font-family: var(--hand); color: var(--pen); font-size: 30px; line-height: 1; margin-right: 6px; }
-.howto { border-top: 1px solid var(--rule); padding-top: 18px; display: grid; gap: 6px; max-width: 46em; }
-.howto code { font-family: var(--hand); color: var(--pen); font-size: 19px; }
-.quiz { border: 1.5px solid var(--ink); background: var(--sheet); padding: 16px; display: grid; gap: 8px; max-width: 420px; }
-.quiz .tick { min-height: 44px; }
-.quiz-result { border-top: 1px dashed var(--rule); padding-top: 8px; }
-
-body.testing .masthead p, body.testing .links, body.testing #pick, body.testing .rx, body.testing .howto, body.testing .col-head { display: none; }
-body.testing .compare { grid-template-columns: minmax(0, 420px); }
-body.testing[data-v="a"] #col-b, body.testing[data-v="b"] #col-a { display: none; }
-body:not(.testing) .quiz { display: none; }
-
-@media (max-width: 980px) {
-  .compare { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
-  .rx { grid-column: 1 / -1; max-width: 520px; }
-}
-@media (max-width: 720px) {
-  .compare { grid-template-columns: minmax(0, 1fr); }
-  .col-head { min-height: 0; }
-  .chat { min-height: 0; }
-}
-</style>
+<link rel="stylesheet" href="dudu.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 </head>
 <body>
 <div class="page">
   <header class="masthead">
     <div>
-      <h1 data-en="Family alert">家人端通知</h1>
-      <p data-en="What a family member who lives apart receives after Grandma measures at home. The same reading, two kinds of notification.">阿嬤在家量到的數字傳出來之後，不在身邊的家人會收到什麼。同一筆數字，兩種通知。</p>
+      <h1 data-en="Family-side notification for smart home measurement">智慧居家量測家人端通知</h1>
+      <p data-en="Hsu Hui-Chun, Tseng Che-Han · GERO7113 final project">許惠淳、曾哲瀚・GERO7113 期末專題</p>
     </div>
-    <nav class="links" aria-label="其他頁面" data-en-label="Other pages"><a href="results.html" data-en="Test results and records">測試結果與紀錄</a><a href="flow.html" data-flow-link data-en="UI flow">畫面流程</a><a href="box.html" data-en="Device concept">盒子外型</a><button type="button" class="lang" data-lang-toggle>English</button></nav>
+    <nav class="links" aria-label="其他頁面" data-en-label="Other pages"><a href="family.html" data-en="Family alert">家人端通知</a><a href="results.html" data-en="Test results and records">測試結果與紀錄</a><a href="agent.html" data-en="How it decides">大腦怎麼判斷</a><a href="box.html" data-en="Device concept">盒子外型</a><button type="button" class="lang" data-lang-toggle>English</button></nav>
   </header>
 
-  <fieldset class="options" id="pick">
-    <legend data-en="Today’s scenario">今天的情境</legend>
-    <label class="tick"><input type="radio" name="sc" value="high" id="sc-high" checked><span class="box"></span><span class="word" data-en="High blood pressure">血壓偏高</span></label>
-    <label class="tick"><input type="radio" name="sc" value="spo2" id="sc-spo2"><span class="box"></span><span class="word" data-en="Low blood oxygen">血氧偏低</span></label>
-    <label class="tick"><input type="radio" name="sc" value="none" id="sc-none"><span class="box"></span><span class="word" data-en="No reading today">今天沒量</span></label>
-    <label class="tick"><input type="radio" name="sc" value="ok" id="sc-ok"><span class="box"></span><span class="word" data-en="All in range">都正常</span></label>
-  </fieldset>
+  <p class="lede" data-en="Older adults measure their blood pressure and use pill boxes at home, but when a number is off no one steps in. We do one thing: turn a number measured at home into the family’s next step. The devices report by themselves, Dudu (a voice helper in her home) asks Grandma a question or two, and the family is told what happened and what to do now.">長輩在家量了血壓、用了藥盒，數字不對的時候卻沒有人接手。我們只做一件事：讓在家量到的數字，變成家人的下一步。裝置自己回報，嘟嘟（放在阿嬤家的語音助理）問阿嬤一兩句，家人收到的是發生什麼事、現在該做什麼。</p>
 
-  <div class="compare">
-    <section class="col" id="col-a">
-      <div class="col-head">
-        <h2><span class="letter" data-en="A">甲</span><span data-en="Number only">只給數字</span></h2>
-        <p class="aside" data-en="Most apps that come with connected blood pressure monitors work like this. The family has to judge whether it is serious.">市面上會傳資料的血壓計，配的手機程式大多這樣。要不要緊，家人自己判斷。</p>
-      </div>
-      <div class="phone">
-        <div class="phone-bar"><b data-en="Grandma’s health alerts">阿嬤的健康通知</b><span class="clock"></span></div>
-        <div class="chat" id="chat-a" aria-live="polite"></div>
-      </div>
-    </section>
+  <section class="secth" id="problem">
+    <h2 data-en="1. The problem: the numbers come in and no one acts on them">一、問題：數字收上來，沒有人接</h2>
+  </section>
+  <section class="pains" aria-label="背景和兩個缺口" data-en-label="Background and two gaps">
+    <div><span class="kicker" data-en="Background">背景</span><b data-en="Measuring alone does not help">只有量，沒有用</b><p data-en="A pooled analysis of 25 trials (Tucker 2017) found home blood pressure monitoring alone did not lower blood pressure; with someone acting on the readings, systolic pressure fell by 6.1 mmHg more.">合併 25 個試驗的研究（Tucker 2017）：在家量血壓但沒人接手，血壓不會降；有人依數字接手處理，收縮壓平均多降 6.1 mmHg。</p></div>
+    <div><span class="kicker" data-en="Gap 1">缺口一</span><b data-en="Family get numbers, not next steps">家人收到數字，不知道下一步</b><p data-en="Connected monitors on the market can share a reading, but 164 / 96 on a phone does not say whether to call, visit or go to the ER.">市售的連網血壓計可以把數字分享出去，但手機上跳出 164 / 96，家人不知道該打電話、回去看，還是去急診。</p></div>
+    <div><span class="kicker" data-en="Gap 2">缺口二</span><b data-en="A number has no context">數字缺前後文</b><p data-en="Whether 164 / 96 means missed pills or feeling unwell changes what to do, and only she can say. But asking older adults to report every day does not last: in the BEAT-HF heart failure trial (Ong 2016) only 55% to 61% were still doing it at 30 days.">164 / 96 是忘了吃藥還是人不舒服，處理方式不同，只有問長輩才知道。但要長輩每天自己回報撐不久：心衰竭遠距監測的 BEAT-HF 試驗（Ong 2016）30 天時只有 55% 到 61% 的人照做。</p></div>
+  </section>
 
-    <section class="col" id="col-b">
-      <div class="col-head">
-        <h2><span class="letter" data-en="B">乙</span><span data-en="Number plus next step">數字加下一步</span></h2>
-        <p class="aside" data-en="The reading is checked against the threshold card first, then the family is told what to do. After they report back, the backend decides and saves it to the database.">先對照門檻卡，再告訴家人現在該做什麼。回報之後由後端下判斷，存進資料庫。</p>
-      </div>
-      <div class="phone">
-        <div class="phone-bar"><b data-en="Grandma’s health alerts">阿嬤的健康通知</b><span class="clock"></span></div>
-        <div class="chat" id="chat-b" aria-live="polite"></div>
-      </div>
-    </section>
+  <section class="secth" id="solution">
+    <h2 data-en="2. What we do: three steps">二、做法：三步</h2>
+    <p class="aside" data-en="Conversation is left to the language model. Decisions are left to the doctor’s threshold card.">對話交給語言模型，判斷交給醫師的門檻卡。</p>
+  </section>
+  <section class="pains" aria-label="三步" data-en-label="Three steps">
+    <div><span class="n">1</span><b data-en="Devices report by themselves">裝置自己回報</b><p data-en="The blood pressure monitor and pill box send their data directly. Grandma does nothing extra.">血壓計和藥盒直接回傳，阿嬤不用多做任何事。</p></div>
+    <div><span class="n">2</span><b data-en="Dudu asks a question or two">嘟嘟問一兩句</b><p data-en="Only what the numbers cannot answer: does she feel unwell, why was there no reading. Whether the pills were taken is answered by the pill box.">只問數字答不出來的事：有沒有不舒服、為什麼沒量。藥吃了沒，由藥盒回答。</p></div>
+    <div><span class="n">3</span><b data-en="The family gets a next step">家人收到下一步</b><p data-en="Who is told follows the doctor’s threshold card. The family hears what happened and what to do now, not just a number.">要通知誰，照醫師的門檻卡決定。家人收到的是發生什麼事、現在該做什麼，不只是一個數字。</p></div>
+  </section>
 
-    <aside class="rx" aria-label="阿嬤的門檻卡" data-en-label="Grandma’s threshold card">
-      <div class="rx-head"><b data-en="Threshold card">門檻卡</b><span data-en="Filled in by her doctor">回診時由醫師填寫</span></div>
-      <dl>
-        <div class="rx-row"><dt data-en="Name">姓名</dt><dd class="hand" data-en="Grandma (sample)">阿嬤（示意）</dd></div>
-        <div class="rx-row"><dt data-en="Date">填卡日</dt><dd class="hand" data-en="Nov 20">11 月 20 日</dd></div>
-      </dl>
-      <table>
-        <tr><th></th><th data-en="Pressure">血壓</th><th data-en="Oxygen">血氧</th></tr>
-        <tr><td><span class="dot g"></span><span data-en="In range">範圍內</span></td><td class="hand" data-en="below 135 / 85">135 / 85 以下</td><td class="hand" data-en="95% or above">95% 以上</td></tr>
-        <tr><td><span class="dot y"></span><span data-en="Watch">要注意</span></td><td class="hand" data-en="135 to 159<br>or 85 to 99">135 到 159<br>或 85 到 99</td><td class="hand" data-en="92% to 94%">92% 到 94%</td></tr>
-        <tr><td><span class="dot r"></span><span data-en="Act now">要處理</span></td><td class="hand" data-en="160 or above<br>or 100 or above">160 以上<br>或 100 以上</td><td class="hand" data-en="91% or below">91% 以下</td></tr>
-      </table>
-      <div class="warn">
-        <h3 data-en="With any of these, go now, whatever the numbers say">有這些狀況，不看數字，馬上就醫</h3>
-        <ul><li data-en="Chest tightness, cannot catch her breath">胸悶、喘不過氣</li><li data-en="Slurred speech, sudden weakness in arms or legs">講話不清楚、手腳突然沒力</li><li data-en="Slow to respond when called">叫她反應變慢</li></ul>
-      </div>
-      <p class="rx-foot" data-en="Version B’s notifications and advice follow this card. Sample content, not medical advice.">乙版的通知和建議都照這張卡。內容是示意，不是醫療建議。</p>
-    </aside>
+  <section class="secth" id="main">
+    <h2 data-en="3. Try it">三、展示</h2>
+    <p class="aside" data-en="Pick a scenario and press Start. Grandma can speak, type or tap.">選一個情境按「開始」。阿嬤可以用講的、打字或點選。</p>
+  </section>
+
+  <div id="stage-main" class="demo" style="display:grid;gap:22px">
+    <div class="bar">
+      <fieldset class="options">
+        <legend data-en="Scenario">情境</legend>
+        <label class="tick"><input type="radio" name="flow" value="high" checked><span class="box"></span><span class="word" data-en="High blood pressure">血壓偏高</span></label>
+        <label class="tick"><input type="radio" name="flow" value="pill"><span class="box"></span><span class="word" data-en="Pills not taken">藥沒吃</span></label>
+        <label class="tick"><input type="radio" name="flow" value="none"><span class="box"></span><span class="word" data-en="No reading by noon">到中午沒量</span></label>
+        <label class="tick"><input type="radio" name="flow" value="ok"><span class="box"></span><span class="word" data-en="All in range">都正常</span></label>
+      </fieldset>
+      <button type="button" class="act start" data-en="Start">開始</button>
+      <button type="button" class="toggle sound" aria-pressed="true" data-en="Sound on">聲音開</button>
+      <span class="clock" aria-live="polite">--:--</span>
+    </div>
+
+    <div class="stage">
+      <section class="home" aria-label="阿嬤家" data-en-label="Grandma’s home">
+        <div class="colh"><h3 data-en="Grandma’s home">阿嬤家</h3></div>
+        <div id="robot" data-label="嘟嘟，一台小機器人"></div>
+        <p class="rstate" aria-live="polite"></p>
+        <dl class="devs">
+          <div><dt data-en="BP monitor">血壓計</dt><dd data-dev="bp">—</dd></div>
+          <div><dt data-en="Pill box">藥盒</dt><dd data-dev="pill">—</dd></div>
+          <div><dt data-en="Her phone">阿嬤的手機</dt><dd data-dev="phone">—</dd></div>
+        </dl>
+      </section>
+
+      <section aria-label="阿嬤和嘟嘟" data-en-label="Grandma and Dudu">
+        <div class="colh"><h3 data-en="Grandma and Dudu">阿嬤和嘟嘟</h3></div>
+        <div class="talk">
+          <div class="lines" aria-live="polite"><p class="line sys" data-en="Pick a scenario and press Start.">選一個情境，按「開始」。</p></div>
+          <div class="answer" hidden>
+            <div class="picks chips"></div>
+            <div class="row freeform">
+              <input class="say" type="text" autocomplete="off" placeholder="阿嬤說…" aria-label="阿嬤說的話" data-en-label="What Grandma says">
+              <button type="button" class="mic" aria-pressed="false" data-en="Speak">用講的</button>
+              <button type="button" class="act send" data-en="Send">送出</button>
+            </div>
+            <div class="btns"></div>
+            <p class="hint"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="callcol" aria-label="電話那一頭" data-en-label="The other end of the line">
+        <div class="colh"><h3 data-en="The other end of the line">電話那一頭</h3></div>
+        <div class="callee">
+          <div class="chead"><b class="cname" data-en="No call">沒有通話</b><span class="num cnum"></span><span class="cstate" data-en="Idle">待機</span></div>
+          <div class="clines" aria-live="polite"></div>
+          <div class="cbtns"></div>
+        </div>
+        <p class="csrc"></p>
+      </section>
+    </div>
+
+    <div class="below">
+      <section aria-label="嘟嘟怎麼判斷" data-en-label="How Dudu decides">
+        <div class="colh"><h3 data-en="How Dudu decides">嘟嘟怎麼判斷</h3><p class="aside" data-en="The language model only understands what Grandma says. Who gets told comes from the doctor’s threshold card.">語言模型只負責聽懂阿嬤說的話；要通知誰，照醫師的門檻卡決定。</p></div>
+        <ol class="steps" data-empty="還沒開始。" data-en-empty="Not started."></ol>
+      </section>
+      <section aria-label="結果" data-en-label="Outcome">
+        <div class="colh"><h3 data-en="Outcome">結果</h3></div>
+        <div class="result"></div>
+      </section>
+    </div>
   </div>
 
-  <section class="quiz" aria-labelledby="quiz-h">
-    <h2 id="quiz-h" data-en="After reading this notification, what would you do next?">看完這則通知，你接下來會做什麼？</h2>
-    <fieldset id="t-opts" style="display:grid"></fieldset>
-    <p class="aside quiz-result" id="t-result" hidden></p>
+  <section class="secth">
+    <h2 data-en="4. Dudu’s rules">四、嘟嘟的規矩</h2>
+    <p class="aside" data-en="An AI that speaks to an older adult and phones her family needs limits written down in advance.">會開口問長輩、會打給家人的 AI，界線要先寫清楚。</p>
+  </section>
+  <div class="rules three">
+    <div><h3 data-en="Does on its own">自己做</h3><ul><li data-en="Reminds her to take pills or measure">提醒吃藥、量血壓</li><li data-en="Asks how she feels and why something was not done">問身體的感覺、沒做的原因</li><li data-en="Keeps a record for the doctor">記下來給回診的醫師看</li></ul></div>
+    <div><h3 data-en="Always tells the family">一定告訴家人</h3><ul><li data-en="She feels unwell, or the card says see a doctor today">身體不舒服、門檻卡說今天要看醫生</li><li data-en="Pills ran out, or she does not want them">藥吃完了、不想吃藥</li><li data-en="Two missed calls">打兩次電話都沒接</li></ul></div>
+    <div><h3 class="no" data-en="Never does">不做</h3><ul><li data-en="Give medical advice or change doses">給醫療建議、改藥量</li><li data-en="Push her to take pills she does not want">勸她吃不想吃的藥</li><li data-en="Pretend to be human">假裝是真人</li><li data-en="Keep calling: at most two tries, then a person takes over">一直打：最多兩次，之後換真人接手</li></ul></div>
+  </div>
+
+  <section class="secth">
+    <h2 data-en="5. How it connects to the devices at home">五、怎麼接上家裡的裝置</h2>
+    <p class="aside" data-en="The pill box is the simplest device to connect, so we use it to show the whole path. A connected blood pressure monitor is bought off the shelf.">藥盒是最容易接上的裝置，我們用它示範整條路。會連網的血壓計用市售的就好。</p>
+  </section>
+  <div class="hw">
+    <img id="hwimg" src="assets/pill-box-flow-zh.svg" alt="智慧藥盒流程圖：蓋子感應器、控制板、後端、資料庫、AI，以及偵測到沒吃藥之後的判斷流程" data-alt-en="Smart pill box flowchart: lid sensors, control board, backend, database and AI, and what happens after a missed dose">
+    <div>
+      <ol>
+        <li data-en="Each compartment lid has a reed switch and a small magnet, so the box knows which slot was opened.">每一格蓋子有磁簧開關和小磁鐵，藥盒知道是哪一格被打開。</li>
+        <li data-en="An ESP32 board with Wi-Fi reports by itself; Grandma’s phone does not need to be nearby.">ESP32 控制板內建 Wi-Fi，自己上網回報，不靠阿嬤的手機。</li>
+        <li data-en="The backend (Vercel) checks the rules and stores each day in the database (Supabase).">後端（Vercel）照規則判斷，每天的紀錄存進資料庫（Supabase）。</li>
+        <li data-en="The language model (Claude Haiku) only understands what people say. It never decides who is alerted.">語言模型（Claude Haiku）只負責聽懂人說的話；要通知誰不由它決定。</li>
+        <li data-en="Existing boxes: some light the slot and push app reminders; others call the family after a missed dose. None asks why the pills were missed and routes on the answer.">現有產品：有的會亮燈、推播提醒，有的漏吃後會打給照顧者；我們沒看到會先問「為什麼沒吃」、再照原因決定找誰的。</li>
+      </ol>
+    </div>
+  </div>
+
+  <section class="secth">
+    <h2 data-en="6. Where this could go next">六、之後可以往哪裡走</h2>
+    <p data-en="Once the family knows the next step, one step further is Dudu phoning the clinic or pharmacy for Grandma, with her consent. That is outside this project’s scope; we built a separate page to show the idea.">家人知道下一步之後，再往前一步是嘟嘟經阿嬤同意，替她打給診所掛號、請藥局先備藥。這不在這次專題的範圍，我們另外做了一頁示範這個想法：<a href="extend.html" data-en="Extension: Dudu makes calls for Grandma">延伸構想：嘟嘟替阿嬤打電話</a>。</p>
   </section>
 
-  <section class="howto">
-    <h2 data-en="Running the test with classmates">拿去給同學測</h2>
-    <p data-en="Add <code>#a</code> or <code>#b</code> to the end of the address and the page shows one phone and one question. A scenario can follow, such as <code>#b-spo2</code> or <code>#a-none</code>. Answers are saved to the database and counted on <a href=&quot;results.html&quot;>Test results and records</a>.">網址最後加上 <code>#a</code> 或 <code>#b</code>，畫面只剩一支手機和一個問題。可以再接情境，例如 <code>#b-spo2</code>、<code>#a-none</code>。作答會存進資料庫，統計在<a href="results.html">測試結果與紀錄</a>。</p>
+  <section class="secth">
+    <h2 data-en="References">參考資料</h2>
   </section>
+  <ol class="refs">
+    <li>Tucker KL, et al. Self-monitoring of blood pressure in hypertension: a systematic review and individual patient data meta-analysis. <i>PLOS Medicine</i>, 2017. <a href="https://pubmed.ncbi.nlm.nih.gov/28926573/">pubmed.ncbi.nlm.nih.gov/28926573</a></li>
+    <li>Ong MK, et al. Effectiveness of remote patient monitoring after discharge of hospitalized patients with heart failure: the BEAT-HF randomized clinical trial. <i>JAMA Internal Medicine</i>, 2016. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4827701">pmc.ncbi.nlm.nih.gov/articles/PMC4827701</a></li>
+    <li>McManus RJ, et al. Efficacy of self-monitored blood pressure, with or without telemonitoring, for titration of antihypertensive medication (TASMINH4). <i>The Lancet</i>, 2018. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5854463">pmc.ncbi.nlm.nih.gov/articles/PMC5854463</a></li>
+    <li><span data-en="Smart pill boxes compared: Hero, MedMinder and e-pill MD.2 (vendor pages), and the Spida AUTO.IX brochure.">智慧藥盒比較：Hero、MedMinder、e-pill MD.2（廠商網頁），斯必達 AUTO.IX 型錄。</span> <a href="https://herohealth.com/how-it-works">herohealth.com/how-it-works</a>、<a href="https://medminder.com/features">medminder.com/features</a>、<a href="https://epill.com/md2qa.html">epill.com/md2qa.html</a></li>
+  </ol>
+
+  <footer class="foot">
+    <p class="aside" data-en="Thresholds, questions and advice are illustrative, not medical advice. Names are made up.">門檻、題目和建議都是示意，不是醫療建議。人名是虛構的。</p>
+    <p class="aside" data-en="AI use: the code of this site was written with Claude. The voice simulation uses the browser’s speech features and, when a key is set, Claude Haiku.">AI 使用聲明：本網站程式由 Claude 協助撰寫；語音模擬使用瀏覽器內建的語音功能，有設定金鑰時使用 Claude Haiku。</p>
+  </footer>
 </div>
 
 <script src="i18n.js"></script>
 <script src="rules.js"></script>
-<script>
-(function () {
-  'use strict';
-  var $ = function (id) { return document.getElementById(id); };
-  var SC = Rules.SCENARIOS, TEST_OPTS = Rules.TEST_OPTS;
-  var T = I18N.t, P = I18N.pick;
-  function SEAL(z) { return { r: T(['要', '處理'], ['Act', 'now']), y: T(['要', '注意'], ['Watch', '']), g: T(['範圍', '內'], ['In', 'range']) }[z]; }
-  function TAG(z) { return { r: T('超過範圍', 'Above range'), y: T('要注意', 'Watch'), g: T('範圍內', 'In range') }[z]; }
-
-  // state.advice：null 還沒送、'loading' 送出中、物件是後端回來的建議
-  var state = { sc: 'high', ans: {}, called: false, advice: null, saved: false, stamped: false }, t0 = Date.now(), version = null;
-  var m = /^#(a|b)(?:-(high|spo2|none|ok))?$/.exec(location.hash || '');
-  if (m) { version = m[1]; document.body.classList.add('testing'); document.body.setAttribute('data-v', version); if (m[2]) state.sc = m[2]; $('sc-' + state.sc).checked = true; }
-
-  function post(url, data) {
-    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
-  }
-  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-
-  function submitReport() {
-    var sc = state.sc, ans = JSON.parse(JSON.stringify(state.ans));
-    state.advice = 'loading'; state.saved = false; state.stamped = false; renderB();
-    post('/api/reports', { scenario: sc, answers: ans }).then(function (d) {
-      if (state.sc !== sc) return; state.advice = d.advice; state.saved = true; renderB();
-    }).catch(function () {
-      // 連不到後端時，用同一份規則在瀏覽器算，並說明沒有存到
-      if (state.sc !== sc) return; state.advice = Rules.advise(sc, ans); state.saved = false; renderB();
-    });
-  }
-
-  function renderA() {
-    var sc = SC[state.sc], chat = $('chat-a'); chat.textContent = '';
-    if (!sc.a) { chat.appendChild(el('p', 'blank', T('今天沒有收到任何訊息。', 'No message received today.'))); return; }
-    var n = el('div', 'note'); n.appendChild(el('span', null, P(sc.a[0]))); n.appendChild(el('span', 'figure', sc.a[1])); chat.appendChild(n);
-  }
-
-  function renderB() {
-    var sc = SC[state.sc], chat = $('chat-b'), z = Rules.zoneOf(sc.reading); chat.textContent = '';
-    var lead = el('div', 'note');
-    lead.appendChild(el('span', 'verdict ' + (z === 'n' ? 'y' : z), z === 'n' ? T('還沒量', 'No reading') : (sc.reading.kind === 'spo2' && z !== 'g' ? T('低於範圍', 'Below range') : TAG(z))));
-    lead.appendChild(el('span', null, P(sc.lead)));
-    if (sc.ask) { lead.appendChild(el('b', null, P(sc.ask))); var ol = el('ol'); sc.qs.forEach(function (q) { ol.appendChild(el('li', null, P(q.q))); }); lead.appendChild(ol); }
-    chat.appendChild(lead);
-    if (!sc.ask) return;
-    if (!state.called) {
-      var call = el('button', 'act', T('打電話給阿嬤', 'Call Grandma')); call.type = 'button'; call.id = 'btn-call';
-      call.addEventListener('click', function () { state.called = true; renderB(); }); chat.appendChild(call); return;
-    }
-    chat.appendChild(el('p', 'whisper', T('示意：這裡會直接撥號。講完電話，回來勾她的回答。', 'Demo: this would dial her number. After the call, come back and tick her answers.')));
-    var form = el('div', 'note');
-    sc.qs.forEach(function (q) {
-      var box = el('div', 'ask'); box.appendChild(el('b', null, P(q.q))); var picks = el('div', 'picks');
-      q.opts.forEach(function (o, i) {
-        var c = el('button', 'pick'); c.type = 'button'; c.id = 'q-' + q.k + '-' + i; c.setAttribute('aria-pressed', state.ans[q.k] === i ? 'true' : 'false');
-        c.appendChild(el('span', 'box')); c.appendChild(el('span', 'word', P(o)));
-        c.addEventListener('click', function () {
-          if (state.ans[q.k] === i) return; state.ans[q.k] = i; state.advice = null;
-          if (Rules.validAnswers(state.sc, state.ans)) submitReport(); else renderB();
-        });
-        picks.appendChild(c);
-      });
-      box.appendChild(picks); form.appendChild(box);
-    });
-    chat.appendChild(form);
-    if (!state.advice) return;
-    if (state.advice === 'loading') { chat.appendChild(el('p', 'whisper', T('正在對照門檻卡…', 'Checking against the threshold card…'))); return; }
-    var r = state.advice, out = el('div', 'ruling');
-    out.appendChild(el('p', 'do', P(r.t))); if (r.extra) out.appendChild(el('p', null, P(r.extra))); out.appendChild(el('p', 'aside', P(r.why)));
-    var seal = el('div', 'seal ' + r.z); seal.appendChild(el('span', null, SEAL(r.z)[0])); seal.appendChild(document.createElement('br')); seal.appendChild(el('span', null, SEAL(r.z)[1]));
-    if (state.stamped) seal.style.animation = 'none'; state.stamped = true;
-    out.appendChild(seal); chat.appendChild(out);
-    chat.appendChild(el('p', 'whisper', state.saved ? T('這次的數字和你的回報已經存進資料庫，回診時醫師看得到。', 'This reading and your report are saved to the database. Her doctor can see them at the next visit.') : T('連不到伺服器，這次的建議是在這台手機上算的，沒有存到。', 'The server could not be reached. This advice was worked out on this phone and was not saved.')));
-  }
-
-  function render() {
-    Array.prototype.forEach.call(document.querySelectorAll('.clock'), function (c) { c.textContent = T('今天 ', 'Today ') + SC[state.sc].time; });
-    Array.prototype.forEach.call(document.querySelectorAll('[data-flow-link]'), function (a) { a.setAttribute('href', T('flow.html', 'flow-en.html')); });
-    renderA(); renderB();
-  }
-  I18N.onChange(function () { state.stamped = true; render(); renderQuiz(); });
-  Array.prototype.forEach.call(document.querySelectorAll('input[name="sc"]'), function (r) {
-    r.addEventListener('change', function () { state.sc = r.value; state.ans = {}; state.called = false; state.advice = null; state.saved = false; render(); });
-  });
-
-  var answered = false, chosen = null, quizState = null, quizSecs = 0;
-  function quizText() {
-    if (chosen == null) return '';
-    var base = T('版本 ', 'Version ') + (version === 'a' ? T('甲', 'A') : T('乙', 'B')) + T('，情境「', ', scenario “') + P(SC[state.sc].name) + T('」，選了「', '”, chose “') + P(TEST_OPTS[chosen]) + T('」，從打開到作答 ', '”, ') + quizSecs + T(' 秒。', ' seconds from opening to answering. ');
-    return base + ({ saving: T('儲存中…', 'Saving…'), saved: T('已經存好，謝謝。', 'Saved. Thank you.'), failed: T('沒有存成功，請把這個畫面給施測的人看。', 'Could not save. Please show this screen to the person running the test.'), again: T('只記第一次的作答。', 'Only the first answer is recorded.') })[quizState];
-  }
-  function renderQuiz() {
-    var box = $('t-opts'); box.textContent = '';
-    TEST_OPTS.forEach(function (o, i) {
-      var lab = el('label', 'tick'), inp = el('input'); inp.type = 'radio'; inp.name = 'next'; inp.id = 't-' + i; inp.checked = chosen === i;
-      inp.addEventListener('change', function () {
-        var r = $('t-result'); r.hidden = false;
-        if (answered) { quizState = 'again'; r.textContent = quizText(); return; }
-        answered = true; chosen = i; quizSecs = Math.round((Date.now() - t0) / 1000); quizState = 'saving'; r.textContent = quizText();
-        post('/api/responses', { version: version, scenario: state.sc, choice: i, seconds: quizSecs })
-          .then(function () { quizState = 'saved'; r.textContent = quizText(); })
-          .catch(function () { quizState = 'failed'; r.textContent = quizText(); });
-      });
-      lab.appendChild(inp); lab.appendChild(el('span', 'box')); lab.appendChild(el('span', 'word', P(o))); box.appendChild(lab);
-    });
-    if (chosen != null) $('t-result').textContent = quizText();
-  }
-  renderQuiz();
-  render();
-})();
-</script>
+<script src="agent-flows.js"></script>
+<script src="errands.js"></script>
+<script src="dudu.js"></script>
+<script type="module" src="robot3d.js"></script>
 </body>
 </html>

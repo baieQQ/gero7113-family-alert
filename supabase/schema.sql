@@ -44,3 +44,22 @@ create policy "server can read reports" on public.family_reports for select to a
 create policy "server can add reports" on public.family_reports for insert to anon with check (true);
 create policy "server can read responses" on public.test_responses for select to anon using (true);
 create policy "server can add responses" on public.test_responses for insert to anon with check (true);
+
+-- 2026-12-15 會說話的插件：每次對話結束存一筆（agent.html → api/agent.js）
+create table public.agent_events (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  flow text not null check (flow in ('high','ok','none','pill')),
+  answers jsonb not null default '{}'::jsonb,
+  red_flag boolean not null default false,
+  zone text not null check (zone in ('g','y','r')),
+  notified text[] not null default '{}',
+  family_message text check (char_length(family_message) <= 600),
+  hospital_message text check (char_length(hospital_message) <= 600),
+  record text not null default '' check (char_length(record) <= 600),
+  turns smallint not null default 0 check (turns between 0 and 50),
+  model_turns smallint not null default 0 check (model_turns between 0 and 50)
+);
+alter table public.agent_events enable row level security;
+create policy "server can read agent events" on public.agent_events for select to anon using (true);
+create policy "server can add agent events" on public.agent_events for insert to anon with check (true);
